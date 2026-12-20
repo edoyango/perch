@@ -7,13 +7,18 @@ import GettingStarted from '../components/GettingStarted.astro';
 import Markdown from '../components/Markdown.astro';
 import PhotoFrame from '../components/PhotoFrame.astro';
 import ValuesList from '../components/ValuesList.astro';
-import { getSingle } from '../lib/content';
+import { getHiddenPages, getSingle } from '../lib/content';
 import { pageHref } from '../lib/urls';
 
 const home = await getSingle('home');
 const about = await getSingle('about');
 const { gettingStarted } = await getSingle('enquiries');
 const { hero, intro, services, practitioner, values } = home;
+// Cards and buttons pointing at a page that's switched off are left out.
+const hidden = await getHiddenPages();
+const cards = services.cards.filter((card) => !hidden.has(card.page));
+const primaryCta = hidden.has(hero.primaryCta.page) ? undefined : hero.primaryCta;
+const secondaryCta = hero.secondaryCta && !hidden.has(hero.secondaryCta.page) ? hero.secondaryCta : undefined;
 ---
 
 <BaseLayout title={home.seo.title} description={home.seo.description} current="home">
@@ -24,11 +29,11 @@ const { hero, intro, services, practitioner, values } = home;
         <h1 id="hero-heading">{hero.heading}</h1>
         <Markdown content={hero.intro} class="lead" />
         <div class="actions">
-          <a class="btn" href={pageHref(hero.primaryCta.page)}>{hero.primaryCta.label}</a>
+          {primaryCta && <a class="btn" href={pageHref(primaryCta.page)}>{primaryCta.label}</a>}
           {
-            hero.secondaryCta && (
-              <a class="link-strong" href={pageHref(hero.secondaryCta.page)}>
-                {hero.secondaryCta.label} <span aria-hidden="true">→</span>
+            secondaryCta && (
+              <a class="link-strong" href={pageHref(secondaryCta.page)}>
+                {secondaryCta.label} <span aria-hidden="true">→</span>
               </a>
             )
           }
@@ -66,7 +71,7 @@ const { hero, intro, services, practitioner, values } = home;
       </div>
       <ul class="grid-cards">
         {
-          services.cards.map((card) => (
+          cards.map((card) => (
             <li class="card service-card">
               <h3>{card.title}</h3>
               <Markdown content={card.text} />

@@ -8,10 +8,11 @@ import { formatDate } from '../lib/dates';
 
 const page = await getSingle('fees');
 const { fees, referrals, cancellation } = page;
+const items = fees.items.filter((item) => item.show);
 // Rebate columns appear only once at least one row has a value. An empty cell
 // shows a dash, read to screen readers as "None" (rebate) or "Not applicable" (cost).
-const showRebate = fees.items.some((item) => item.rebate);
-const showGap = fees.items.some((item) => item.gap);
+const showRebate = items.some((item) => item.rebate);
+const showGap = items.some((item) => item.gap);
 const rebatesAsAt = formatDate(fees.rebatesAsAt);
 ---
 
@@ -38,7 +39,7 @@ const rebatesAsAt = formatDate(fees.rebatesAsAt);
           </thead>
           <tbody>
             {
-              fees.items.map((item) => (
+              items.map((item) => (
                 <tr>
                   <th scope="row">
                     {item.service}
@@ -57,7 +58,7 @@ const rebatesAsAt = formatDate(fees.rebatesAsAt);
       {/* Phones get the same fees as a stacked list; only one of the two is ever displayed. */}
       <ul class="fee-list" role="list">
         {
-          fees.items.map((item) => (
+          items.map((item) => (
             <li class="fee-item">
               <p class="fee-service">{item.service}</p>
               {item.note && <p class="note">{item.note}</p>}

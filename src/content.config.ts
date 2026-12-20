@@ -223,7 +223,8 @@ const assessments = defineCollection({
 
 const supervision = defineCollection({
   loader: singleFile('pages', 'supervision'),
-  schema: ({ image }) => z.object({ ...pageIntro(image) }),
+  // show: false leaves the page out of the build and the menu, keeping its content for later.
+  schema: ({ image }) => z.object({ show: flag(true), ...pageIntro(image) }),
 });
 
 const fees = defineCollection({
@@ -236,6 +237,7 @@ const fees = defineCollection({
         intro: text(),
         items: list(
           z.object({
+            show: flag(true),
             service: z.string(),
             duration: text(),
             price: z.string(),

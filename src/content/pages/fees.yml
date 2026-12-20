@@ -10,43 +10,50 @@ fees:
   heading: Fees
   intro: Placeholder fees — replace with current fees before launch. Fill in a rebate wherever one can be claimed, and leave it empty where it can't.
   items:
-    - service: Therapy session
+    - show: true
+      service: Therapy session
       duration: 50 minutes
       price: $[amount]
       rebate: $[rebate]
       gap: $[amount]
       note: With a Medicare referral and mental health treatment plan
-    - service: Parent consultation
+    - show: true
+      service: Parent consultation
       duration: 50 minutes
       price: $[amount]
       rebate: ''
       gap: ''
       note: ''
-    - service: Autism assessment
+    - show: true
+      service: Autism assessment
       duration: Full assessment and report
       price: $[amount]
       rebate: ''
       gap: ''
       note: ''
-    - service: ADHD assessment
+    - show: true
+      service: ADHD assessment
       duration: Full assessment and report
       price: $[amount]
       rebate: ''
       gap: ''
       note: ''
-    - service: Cognitive assessment
+    - show: true
+      service: Cognitive assessment
       duration: Full assessment and report
       price: $[amount]
       rebate: ''
       gap: ''
       note: ''
-    - service: Educational assessment
+    - show: true
+      service: Educational assessment
       duration: Full assessment and report
       price: $[amount]
       rebate: ''
       gap: ''
       note: ''
-    - service: Clinical supervision (individual)
+    - show: false
+      service: Clinical supervision (individual)
       duration: 60 minutes
       price: $[amount]
       rebate: ''

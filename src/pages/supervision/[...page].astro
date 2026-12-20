@@ -1,0 +1,38 @@
+---
+/**
+ * The Supervision & groups page, served at /supervision/.
+ * It is a rest-parameter route only so it can be left out of the build: when
+ * "Show this page on the website" is off in the CMS, getStaticPaths returns
+ * nothing, the page isn't built, and its content stays in the CMS for later.
+ */
+import type { GetStaticPaths } from 'astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ContactPrompt from '../../components/ContactPrompt.astro';
+import PageIntro from '../../components/PageIntro.astro';
+import ServiceBlock from '../../components/ServiceBlock.astro';
+import { getServices, getSingle } from '../../lib/content';
+
+export const getStaticPaths = (async () => {
+  const { show } = await getSingle('supervision');
+  return show ? [{ params: { page: undefined } }] : [];
+}) satisfies GetStaticPaths;
+
+const page = await getSingle('supervision');
+const services = await getServices('supervision', 'group');
+---
+
+<BaseLayout title={page.seo.title} description={page.seo.description} current="supervision" shareImage={page.image}>
+  <PageIntro heading={page.heading} intro={page.intro} image={page.image} imageAlt={page.imageAlt} />
+
+  {
+    services.map((service, i) => (
+      <section class:list={['section', i % 2 === 0 ? 'section--surface' : 'section--surface-2']}>
+        <div class="container">
+          <ServiceBlock service={service} />
+        </div>
+      </section>
+    ))
+  }
+
+  <ContactPrompt />
+</BaseLayout>

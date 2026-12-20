@@ -418,6 +418,11 @@ content:
         type: file
         path: src/content/pages/supervision.yml
         fields:
+          - name: show
+            label: Show this page on the website
+            type: boolean
+            default: true
+            description: Turn off to hide this page, its menu link and the home page card that links to it. Everything here is kept, so you can turn it back on at any time.
           - { name: seo, component: seo }
           - { name: navLabel, component: navLabel }
           - { name: heading, component: pageHeading }
@@ -447,6 +452,7 @@ content:
                 type: object
                 list: true
                 fields:
+                  - { name: show, label: Show on the website, type: boolean, default: true, description: Turn off to hide this fee without deleting it. }
                   - { name: service, label: Service, type: string, required: true }
                   - { name: duration, label: Length, type: string }
                   - { name: price, label: Fee, type: string, required: true, description: 'e.g. $250' }

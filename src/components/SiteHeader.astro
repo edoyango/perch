@@ -1,5 +1,5 @@
 ---
-import { getSingle } from '../lib/content';
+import { getHiddenPages, getSingle } from '../lib/content';
 import { pageHref, type PageKey } from '../lib/urls';
 import BirdMark from './BirdMark.astro';
 
@@ -10,7 +10,10 @@ const { current } = Astro.props;
 
 const site = await getSingle('site');
 const { headerButton } = await getSingle('enquiries');
-const navKeys = ['home', 'about', 'therapy', 'assessments', 'supervision', 'fees', 'contact'] as const;
+const hidden = await getHiddenPages();
+const navKeys = (['home', 'about', 'therapy', 'assessments', 'supervision', 'fees', 'contact'] as const).filter(
+  (key) => !hidden.has(key),
+);
 const labels = await Promise.all(navKeys.map(async (key) => (await getSingle(key)).navLabel));
 const nav = navKeys.map((key, i) => ({ key, label: labels[i]!, href: pageHref(key) }));
 // On the Contact page the button jumps to the contact details instead of reloading the page.

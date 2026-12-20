@@ -31,6 +31,8 @@ What's where in the CMS sidebar:
 Tips:
 
 - **Hidden sections:** some sections are built but switched off: online sessions (Therapy), the Circle of Security group (Services), and "Hello!" and "Coming soon" (Contact). Turn them on with their show/hide switch.
+- **Supervision & groups page:** currently switched off. Turn on **Show this page on the website** (Pages → Supervision & groups) to bring back the page, its menu link and its home page card, and turn on the **Clinical supervision** fee (Pages → Fees). Nothing was deleted.
+- **Fees:** each fee has a **Show on the website** switch, so you can hide one without deleting it.
 - **Photos:** upload through any image field. Large photos are resized and compressed automatically. Always fill in the photo description (alt text).
 - **Bold text in lists:** wrap words in `**double asterisks**`.
 - **Links to other pages** in rich text: use paths like `/contact/`. The site adds the right prefix automatically.
