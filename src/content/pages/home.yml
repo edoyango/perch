@@ -1,11 +1,13 @@
 seo:
-  title: ''
-  description: ''
+  title: ""
+  description: ""
 navLabel: Home
 hero:
-  eyebrow: Psychology for young people & families
+  eyebrow: Psychology support for young people & families
   heading: A steady place to land.
-  intro: Warm, practical psychology support for children, teenagers, young adults and the grown-ups who care for them — therapy, assessments and parenting support, at a pace that suits your family.
+  intro: >-
+    Warm, practical psychology support for children, teenagers, young adults and
+    the people who care for them — therapy, assessments and parenting support.
   image: ../../assets/images/home-hero.jpg
   imageAlt: A parent and young child reading a picture book together.
   primaryCta:
@@ -16,30 +18,45 @@ hero:
     page: therapy
 intro:
   heading: Part of your child's village
-  text: |-
-    Growing up takes a whole community of people. Perch aims to be one small but steady branch in that community — bringing together an understanding of child development, family relationships and mental health to help young people and the adults around them feel more confident.
+  text: >-
+    Growing up takes a whole community of people. Perch aims to be one small but
+    steady branch in that community — bringing together an understanding of
+    child development, family relationships and mental health to help young
+    people and the adults around them feel more confident.
   noteHeading: Why “Perch”?
-  note: A perch is a safe spot to rest, look around and gather yourself before your next move. That's what we hope sessions feel like.
+  note: >-
+    A perch is a safe spot to rest, look around and gather yourself before your
+    next move. That's what we hope sessions feel like.
 services:
   heading: How we can help
-  intro: Support for young people from age 3, and for the parents, carers and professionals around them.
+  intro: >-
+    Support for young people from age 4, and for the parents, carers and
+    professionals around them.
   cards:
     - title: Therapy
-      text: Individual sessions for children, teenagers and young adults, plus support for parents.
+      text: >-
+        Individual sessions for children, teenagers and young adults, plus
+        support for parents.
       page: therapy
       linkLabel: About therapy
     - title: Assessments
-      text: Autism, ADHD, cognitive and educational assessments with a detailed written report.
+      text: >-
+        Autism, ADHD, cognitive and educational assessments with a detailed
+        written report.
       page: assessments
       linkLabel: About assessments
     - title: Supervision & groups
-      text: Clinical supervision for psychologists, and small-group programs for parents.
+      text: >-
+        Clinical supervision for psychologists, and small-group programs for
+        parents.
       page: supervision
       linkLabel: About supervision & groups
 practitioner:
   show: true
-  heading: Hello, I'm [Practitioner name]
-  text: Placeholder introduction — a sentence or two about who you are, who you work with and what you hope families take away from working together.
+  heading: Hello, I'm Winn
+  text: >-
+    Placeholder introduction — a sentence or two about who you are, who you work
+    with and what you hope families take away from working together.
   linkLabel: More about me
 values:
   show: true
