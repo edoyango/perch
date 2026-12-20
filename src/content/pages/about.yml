@@ -1,0 +1,42 @@
+seo:
+  title: About
+  description: Meet the psychologist behind Perch Psychology and learn about the approaches and values that guide our work with young people and families.
+navLabel: About
+heading: About Perch
+intro: Perch Psychology is a small, independent practice supporting young people, families and the professionals who work with them.
+image: ''
+imageAlt: ''
+practitioner:
+  name: '[Practitioner name]'
+  role: '[Psychologist title, e.g. Educational and Developmental Psychologist]'
+  photo: ../../assets/images/practitioner-placeholder.jpg
+  photoAlt: Placeholder image of potted plants on a sunny windowsill — replace with a photo of the practitioner.
+  credentials:
+    - '[Qualification], [University]'
+    - 'Registered psychologist — Ahpra registration [PSY0000000000]'
+    - '[Area of practice endorsement, if any]'
+    - Psychology Board of Australia approved supervisor
+  bio: |-
+    [Placeholder biography.] Describe your experience with young people, parents and educators — for example across private practice, public health services and primary and secondary schools — and how that experience shapes your understanding of the systems around a young person.
+
+    [Placeholder.] If you hold other roles alongside private practice (for example in a hospital or community service), describe the kinds of assessment, therapy and specialist clinics you contribute to.
+approaches:
+  heading: How I work
+  intro: "Every young person and family is different, so sessions are shaped around each person's needs. I draw on evidence-based approaches including:"
+  items:
+    - Cognitive Behavioural Therapy (CBT)
+    - Acceptance and Commitment Therapy (ACT)
+    - Narrative therapy
+    - Schema therapy
+    - Play-based therapy
+    - Neuro-affirming, attachment-informed and trauma-informed practice
+  closing: Whatever the approach, the aim stays the same — to bring warmth, curiosity and practical support to our work together.
+values:
+  heading: What we value
+  items:
+    - title: Belonging
+      text: Differences and histories matter. Perch aims to be an affirming, culturally aware space where young people and families can be exactly who they are — and where we take the time to understand what makes each person unique and how that shows up day to day.
+    - title: Connection
+      text: Research consistently shows that the relationship between a client and their psychologist shapes how helpful therapy is. That's why a warm, genuine and judgement-free space comes first.
+    - title: Play
+      text: There's room for deep, meaningful work — and room for fidgeting, stimming, imagination and humour too. Sessions aim to feel safe, engaging and, where possible, fun.

@@ -1,0 +1,479 @@
+# Pages CMS configuration — https://pagescms.org/docs/
+# Every field here mirrors the schema in src/content.config.ts. If you add a
+# field in one place, add it in the other, or the build will fail (or the
+# value will be ignored).
+
+settings:
+  content:
+    merge: true # keep any keys this file doesn't describe, instead of deleting them on save
+
+media:
+  input: src/assets/images
+  # Content files all live two folders below src/, so this relative path lets
+  # Astro find and optimise uploaded images.
+  output: ../../assets/images
+  categories: [image]
+  rename: safe
+  maxsize: 5MB
+
+components:
+  seo:
+    type: object
+    label: Search & sharing
+    description: How this page appears in browser tabs, search results and when shared.
+    fields:
+      - name: title
+        label: Page title
+        type: string
+        description: Shown in the browser tab, followed by the practice name. Leave empty on the home page.
+      - name: description
+        label: Description
+        type: text
+        description: One or two sentences summarising the page for search results. Leave empty to use the site description.
+  navLabel:
+    type: string
+    label: Menu label
+    description: The text for this page in the main menu.
+    required: true
+  pageHeading:
+    type: string
+    label: Page heading
+    required: true
+    description: Services shown on the Therapy, Assessments and Supervision pages are edited under Services. Contact details are edited in Site settings.
+  pageIntro:
+    type: rich-text
+    label: Introduction
+    description: The short paragraph under the page heading.
+  photo:
+    type: image
+    label: Photo
+    description: Optional. Large photos are resized automatically.
+  altText:
+    type: string
+    label: Photo description (alt text)
+    description: Describe the photo for people who can't see it. Required whenever a photo is set.
+  richText:
+    type: rich-text
+  pageLink:
+    type: select
+    label: Links to
+    required: true
+    options:
+      values:
+        - { value: home, label: Home }
+        - { value: about, label: About }
+        - { value: therapy, label: Therapy }
+        - { value: assessments, label: Assessments }
+        - { value: supervision, label: Supervision & groups }
+        - { value: fees, label: Fees }
+        - { value: contact, label: Contact }
+        - { value: privacy, label: Privacy policy }
+        - { value: accessibility, label: Accessibility statement }
+        - { value: complaints, label: Complaints & feedback }
+  button:
+    type: object
+    fields:
+      - { name: label, label: Button text, type: string, required: true }
+      - { name: page, component: pageLink }
+  titledText:
+    type: object
+    list: true
+    fields:
+      - { name: title, label: Title, type: string, required: true }
+      - { name: text, label: Text, component: richText }
+  crisisService:
+    type: object
+    list: true
+    fields:
+      - { name: name, label: Service name, type: string, required: true }
+      - { name: description, label: Who it's for, type: text }
+      - name: phone
+        label: Phone number
+        type: string
+        description: As it should be displayed, e.g. 13 11 14. Spaces are fine.
+      - name: sms
+        label: Text (SMS) number
+        type: string
+        description: Optional.
+      - { name: hours, label: Hours, type: string, description: 'e.g. 24/7, or 3pm–9pm, every day' }
+      - name: url
+        label: Website
+        type: string
+        pattern:
+          regex: '^(https?://.+)?$'
+          message: Start with https://
+
+content:
+  - name: site
+    label: Site settings
+    type: file
+    path: src/content/settings/site.yml
+    fields:
+      - { name: siteName, label: Practice name, type: string, required: true, description: Used in the logo, page titles and footer. }
+      - { name: tagline, label: Tagline, type: string, required: true, description: Shown after the name in the home page's browser tab and search results. }
+      - { name: description, label: Site description, type: text, required: true, description: Default summary for search results and link previews. }
+      - name: contact
+        label: Contact details
+        type: object
+        fields:
+          - { name: email, label: Email address, type: string, required: true }
+          - { name: phone, label: Phone number, type: string, required: true, description: 'As it should be displayed, e.g. 0491 570 156' }
+          - { name: address, label: Address, type: string, description: Shown on the Contact page. Leave empty to hide. }
+      - name: socials
+        label: Social media links
+        type: object
+        list: true
+        description: Links with an empty address are hidden.
+        fields:
+          - { name: label, label: Name, type: string, required: true, description: e.g. Instagram }
+          - name: url
+            label: Address
+            type: string
+            pattern:
+              regex: '^(https?://.+)?$'
+              message: Start with https://
+      - name: contactPrompt
+        label: '"Ready to talk?" band'
+        description: The call to action near the bottom of most pages.
+        type: object
+        fields:
+          - { name: heading, label: Heading, type: string, required: true }
+          - { name: text, label: Text, component: richText }
+          - { name: buttonLabel, label: Button text, type: string, required: true }
+      - name: analytics
+        label: Analytics
+        type: object
+        fields:
+          - name: goatcounterCode
+            label: GoatCounter code
+            type: string
+            description: The part before .goatcounter.com in your GoatCounter address (e.g. "perch" for perch.goatcounter.com). Leave empty to turn analytics off.
+            pattern:
+              regex: '^[a-z0-9-]*$'
+              message: Lowercase letters, numbers and hyphens only
+      - name: allowIndexing
+        label: Allow search engines
+        type: boolean
+        default: false
+        description: Keep this off until the custom domain is connected and the placeholder content has been replaced.
+
+  - name: footer
+    label: Footer (acknowledgement & crisis lines)
+    type: file
+    path: src/content/settings/footer.yml
+    fields:
+      - name: acknowledgement
+        label: Acknowledgement of Country
+        type: object
+        fields:
+          - { name: heading, label: Heading, type: string, required: true }
+          - { name: text, label: Text, component: richText, required: true }
+      - { name: inclusion, label: Inclusion statement, component: richText }
+      - name: crisis
+        label: Crisis & support services
+        type: object
+        fields:
+          - { name: heading, label: Heading, type: string, required: true }
+          - { name: intro, label: Introduction, component: richText }
+          - { name: emergencyNote, label: Relay service note, component: richText, description: Shown under the "Call 000" button. }
+          - name: groups
+            label: Groups of services
+            type: object
+            list: true
+            fields:
+              - { name: heading, label: Group heading, type: string, required: true }
+              - { name: services, label: Services, component: crisisService }
+          - name: local
+            label: Local services
+            type: object
+            fields:
+              - { name: show, label: Show local services, type: boolean, default: true }
+              - { name: heading, label: Heading, type: string, required: true }
+              - { name: intro, label: Introduction, component: richText }
+              - { name: services, label: Services, component: crisisService }
+          - name: lastChecked
+            label: Details last checked
+            type: date
+            description: Update this whenever you check the numbers and hours against each service's website.
+
+  - name: pages
+    label: Pages
+    type: group
+    items:
+      - name: home
+        label: Home
+        type: file
+        path: src/content/pages/home.yml
+        fields:
+          - { name: seo, component: seo }
+          - { name: navLabel, component: navLabel }
+          - name: hero
+            label: Top of page
+            type: object
+            fields:
+              - { name: eyebrow, label: Small text above heading, type: string }
+              - { name: heading, label: Heading, type: string, required: true }
+              - { name: intro, label: Introduction, component: richText }
+              - { name: image, component: photo }
+              - { name: imageAlt, component: altText }
+              - { name: primaryCta, label: Main button, component: button }
+              - { name: secondaryCta, label: Second link, component: button }
+          - name: intro
+            label: Introduction section
+            type: object
+            fields:
+              - { name: heading, label: Heading, type: string, required: true }
+              - { name: text, label: Text, component: richText }
+              - { name: noteHeading, label: Side note heading, type: string }
+              - { name: note, label: Side note, component: richText, description: Leave empty to hide the side note. }
+          - name: services
+            label: Services section
+            type: object
+            fields:
+              - { name: heading, label: Heading, type: string, required: true }
+              - { name: intro, label: Introduction, component: richText }
+              - name: cards
+                label: Cards
+                type: object
+                list: true
+                fields:
+                  - { name: title, label: Title, type: string, required: true }
+                  - { name: text, label: Text, component: richText }
+                  - { name: page, component: pageLink }
+                  - { name: linkLabel, label: Link text, type: string, required: true }
+          - name: practitioner
+            label: Practitioner section
+            description: Uses the photo from the About page.
+            type: object
+            fields:
+              - { name: show, label: Show this section, type: boolean, default: true }
+              - { name: heading, label: Heading, type: string, required: true }
+              - { name: text, label: Text, component: richText }
+              - { name: linkLabel, label: Link text, type: string, required: true }
+          - name: values
+            label: Values section
+            description: The values themselves are edited on the About page.
+            type: object
+            fields:
+              - { name: show, label: Show this section, type: boolean, default: true }
+              - { name: heading, label: Heading, type: string, required: true }
+
+      - name: about
+        label: About
+        type: file
+        path: src/content/pages/about.yml
+        fields:
+          - { name: seo, component: seo }
+          - { name: navLabel, component: navLabel }
+          - { name: heading, component: pageHeading }
+          - { name: intro, component: pageIntro }
+          - { name: image, component: photo }
+          - { name: imageAlt, component: altText }
+          - name: practitioner
+            label: Practitioner
+            type: object
+            fields:
+              - { name: name, label: Name, type: string, required: true }
+              - { name: role, label: Title / role, type: string }
+              - { name: photo, label: Photo, type: image, description: Also shown on the home page. }
+              - { name: photoAlt, component: altText }
+              - { name: credentials, label: Qualifications & registration, type: string, list: true }
+              - { name: bio, label: Biography, component: richText }
+          - name: approaches
+            label: Approaches
+            type: object
+            fields:
+              - { name: heading, label: Heading, type: string, required: true }
+              - { name: intro, label: Introduction, component: richText }
+              - { name: items, label: Approaches, type: string, list: true }
+              - { name: closing, label: Closing sentence, component: richText }
+          - name: values
+            label: Values
+            description: Also shown on the home page.
+            type: object
+            fields:
+              - { name: heading, label: Heading, type: string, required: true }
+              - { name: items, label: Values, component: titledText }
+
+      - name: therapy
+        label: Therapy
+        type: file
+        path: src/content/pages/therapy.yml
+        fields:
+          - { name: seo, component: seo }
+          - { name: navLabel, component: navLabel }
+          - { name: heading, component: pageHeading }
+          - { name: intro, component: pageIntro }
+          - { name: image, component: photo }
+          - { name: imageAlt, component: altText }
+          - name: online
+            label: Online sessions section
+            type: object
+            fields:
+              - { name: show, label: Show this section, type: boolean, default: false }
+              - { name: heading, label: Heading, type: string, required: true }
+              - { name: intro, label: Introduction, component: richText }
+              - { name: points, label: Points, component: titledText }
+              - { name: closing, label: Closing text, component: richText }
+
+      - name: assessments
+        label: Assessments
+        type: file
+        path: src/content/pages/assessments.yml
+        fields:
+          - { name: seo, component: seo }
+          - { name: navLabel, component: navLabel }
+          - { name: heading, component: pageHeading }
+          - { name: intro, component: pageIntro }
+          - { name: image, component: photo }
+          - { name: imageAlt, component: altText }
+          - { name: bookingNote, label: Booking note, component: richText }
+
+      - name: supervision
+        label: Supervision & groups
+        type: file
+        path: src/content/pages/supervision.yml
+        fields:
+          - { name: seo, component: seo }
+          - { name: navLabel, component: navLabel }
+          - { name: heading, component: pageHeading }
+          - { name: intro, component: pageIntro }
+          - { name: image, component: photo }
+          - { name: imageAlt, component: altText }
+
+      - name: fees
+        label: Fees & referrals
+        type: file
+        path: src/content/pages/fees.yml
+        fields:
+          - { name: seo, component: seo }
+          - { name: navLabel, component: navLabel }
+          - { name: heading, component: pageHeading }
+          - { name: intro, component: pageIntro }
+          - { name: image, component: photo }
+          - { name: imageAlt, component: altText }
+          - name: fees
+            label: Fees
+            type: object
+            fields:
+              - { name: heading, label: Heading, type: string, required: true }
+              - { name: intro, label: Introduction, component: richText }
+              - name: items
+                label: Fee list
+                type: object
+                list: true
+                fields:
+                  - { name: service, label: Service, type: string, required: true }
+                  - { name: duration, label: Length, type: string }
+                  - { name: price, label: Fee, type: string, required: true, description: 'e.g. $250' }
+                  - { name: note, label: Note, type: string }
+              - { name: footnote, label: Text under the list, component: richText }
+          - name: referrals
+            label: Referrals & rebates
+            type: object
+            fields:
+              - { name: heading, label: Heading, type: string, required: true }
+              - { name: intro, label: Introduction, component: richText }
+              - { name: options, label: Options, component: titledText }
+              - { name: closing, label: Closing text, component: richText }
+
+      - name: contact
+        label: Contact
+        type: file
+        path: src/content/pages/contact.yml
+        fields:
+          - { name: seo, component: seo }
+          - { name: navLabel, component: navLabel }
+          - { name: heading, component: pageHeading }
+          - { name: intro, component: pageIntro }
+          - { name: image, component: photo }
+          - { name: imageAlt, component: altText }
+          - name: email
+            label: Email card
+            type: object
+            fields:
+              - { name: heading, label: Heading, type: string, required: true }
+              - { name: note, label: Note, component: richText }
+          - name: phone
+            label: Phone card
+            type: object
+            fields:
+              - { name: heading, label: Heading, type: string, required: true }
+              - { name: note, label: Note, component: richText }
+          - name: location
+            label: Location card
+            type: object
+            fields:
+              - { name: show, label: Show this card, type: boolean, default: true }
+              - { name: heading, label: Heading, type: string, required: true }
+              - { name: note, label: Note, component: richText }
+          - name: hello
+            label: '"Hello!" section'
+            type: object
+            fields:
+              - { name: show, label: Show this section, type: boolean, default: false }
+              - { name: heading, label: Heading, type: string, required: true }
+              - { name: text, label: Text, component: richText }
+          - name: comingSoon
+            label: '"Coming soon" section'
+            type: object
+            fields:
+              - { name: show, label: Show this section, type: boolean, default: false }
+              - { name: heading, label: Heading, type: string, required: true }
+              - { name: items, label: Items, component: titledText }
+
+  - name: services
+    label: Services
+    type: collection
+    path: src/content/services
+    filename: '{primary}.md'
+    view:
+      fields: [title, category, order, visible]
+      primary: title
+      default:
+        sort: order
+        order: asc
+    fields:
+      - { name: title, label: Title, type: string, required: true }
+      - name: category
+        label: Shown on
+        type: select
+        required: true
+        options:
+          values:
+            - { value: therapy, label: Therapy page }
+            - { value: assessment, label: Assessments page }
+            - { value: supervision, label: Supervision & groups page (supervision) }
+            - { value: group, label: Supervision & groups page (group program) }
+      - { name: order, label: Order, type: number, description: Lower numbers appear first. }
+      - { name: visible, label: Show on the website, type: boolean, default: true }
+      - { name: summary, label: Summary, component: richText, description: One or two sentences shown under the title. }
+      - { name: image, component: photo }
+      - { name: imageAlt, component: altText }
+      - name: lists
+        label: Lists
+        description: e.g. "What's involved" or "Areas of support".
+        type: object
+        list: true
+        fields:
+          - { name: heading, label: List heading, type: string, required: true }
+          - name: items
+            label: Items
+            type: string
+            list: true
+            description: Wrap words in **double asterisks** to make them bold.
+      - { name: body, label: More detail, type: rich-text }
+
+  - name: legal
+    label: Policy pages
+    type: collection
+    path: src/content/legal
+    filename: '{primary}.md'
+    view:
+      fields: [title, lastUpdated]
+      primary: title
+    fields:
+      - { name: title, label: Title, type: string, required: true, description: 'The footer links to the files named privacy, accessibility and complaints — keep those names.' }
+      - { name: description, label: Description for search results, type: text }
+      - { name: lastUpdated, label: Last updated, type: date }
+      - { name: body, label: Content, type: rich-text }

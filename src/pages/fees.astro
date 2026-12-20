@@ -1,0 +1,124 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ContactPrompt from '../components/ContactPrompt.astro';
+import Markdown from '../components/Markdown.astro';
+import PageIntro from '../components/PageIntro.astro';
+import { getSingle } from '../lib/content';
+
+const page = await getSingle('fees');
+const { fees, referrals } = page;
+---
+
+<BaseLayout title={page.seo.title} description={page.seo.description} current="fees" shareImage={page.image}>
+  <PageIntro heading={page.heading} intro={page.intro} image={page.image} imageAlt={page.imageAlt} />
+
+  <section class="section section--surface" aria-labelledby="fees-heading">
+    <div class="container">
+      <div class="section-heading">
+        <h2 id="fees-heading">{fees.heading}</h2>
+        <Markdown content={fees.intro} />
+      </div>
+      <div class="table-wrap" tabindex="0" role="region" aria-label="Fee table (scrolls sideways on small screens)">
+        <table>
+          <caption class="visually-hidden">{fees.heading}</caption>
+          <thead>
+            <tr>
+              <th scope="col">Service</th>
+              <th scope="col">Length</th>
+              <th scope="col" class="num">Fee</th>
+            </tr>
+          </thead>
+          <tbody>
+            {
+              fees.items.map((item) => (
+                <tr>
+                  <th scope="row">
+                    {item.service}
+                    {item.note && <span class="note">{item.note}</span>}
+                  </th>
+                  <td>{item.duration}</td>
+                  <td class="num">{item.price}</td>
+                </tr>
+              ))
+            }
+          </tbody>
+        </table>
+      </div>
+      <Markdown content={fees.footnote} class="footnote" />
+    </div>
+  </section>
+
+  <section class="section section--surface-2" aria-labelledby="referrals-heading">
+    <div class="container">
+      <div class="section-heading">
+        <h2 id="referrals-heading">{referrals.heading}</h2>
+        <Markdown content={referrals.intro} />
+      </div>
+      <ul class="grid-cards">
+        {
+          referrals.options.map((option) => (
+            <li class="card">
+              <h3>{option.title}</h3>
+              <Markdown content={option.text} />
+            </li>
+          ))
+        }
+      </ul>
+      <Markdown content={referrals.closing} class="footnote" />
+    </div>
+  </section>
+
+  <ContactPrompt />
+</BaseLayout>
+
+<style>
+  .table-wrap {
+    overflow-x: auto;
+    background: var(--c-card);
+    border-radius: var(--radius-m);
+    max-width: 48rem;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+  th,
+  td {
+    text-align: left;
+    padding: var(--space-s) var(--space-xs);
+    border-bottom: 1px solid color-mix(in srgb, var(--c-ink) 15%, transparent);
+    vertical-align: top;
+  }
+  thead th {
+    font-size: var(--step--1);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--c-ink-muted);
+  }
+  @media (min-width: 40rem) {
+    th,
+    td {
+      padding-inline: var(--space-m);
+    }
+  }
+  tbody tr:last-child > * {
+    border-bottom: 0;
+  }
+  tbody th {
+    font-weight: 600;
+  }
+  .num {
+    text-align: right;
+    white-space: nowrap;
+    font-weight: 700;
+  }
+  .note {
+    display: block;
+    font-weight: 400;
+    font-size: var(--step--1);
+    color: var(--c-ink-muted);
+  }
+  .section :global(.footnote) {
+    margin-top: var(--space-m);
+  }
+</style>

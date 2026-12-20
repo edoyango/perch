@@ -1,0 +1,156 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import BirdMark from '../components/BirdMark.astro';
+import BranchDivider from '../components/BranchDivider.astro';
+import ContactPrompt from '../components/ContactPrompt.astro';
+import Markdown from '../components/Markdown.astro';
+import PhotoFrame from '../components/PhotoFrame.astro';
+import ValuesList from '../components/ValuesList.astro';
+import { getSingle } from '../lib/content';
+import { pageHref } from '../lib/urls';
+
+const home = await getSingle('home');
+const about = await getSingle('about');
+const { hero, intro, services, practitioner, values } = home;
+---
+
+<BaseLayout title={home.seo.title} description={home.seo.description} current="home">
+  <section class="hero section section--tight" aria-labelledby="hero-heading">
+    <div class="container hero-grid">
+      <div>
+        {hero.eyebrow && <p class="eyebrow">{hero.eyebrow}</p>}
+        <h1 id="hero-heading">{hero.heading}</h1>
+        <Markdown content={hero.intro} class="lead" />
+        <div class="actions">
+          <a class="btn" href={pageHref(hero.primaryCta.page)}>{hero.primaryCta.label}</a>
+          {
+            hero.secondaryCta && (
+              <a class="link-strong" href={pageHref(hero.secondaryCta.page)}>
+                {hero.secondaryCta.label} <span aria-hidden="true">→</span>
+              </a>
+            )
+          }
+        </div>
+      </div>
+      <PhotoFrame image={hero.image} alt={hero.imageAlt} ratio="5 / 4" loading="eager" sizes="(min-width: 56rem) 30rem, 90vw" />
+    </div>
+  </section>
+
+  <BranchDivider />
+
+  <section class="section intro" aria-labelledby="intro-heading">
+    <div class="container intro-grid">
+      <div>
+        <h2 id="intro-heading">{intro.heading}</h2>
+        <Markdown content={intro.text} />
+      </div>
+      {
+        intro.note && (
+          <aside class="why-card" aria-labelledby="why-heading">
+            <BirdMark size={84} />
+            <h3 id="why-heading">{intro.noteHeading}</h3>
+            <Markdown content={intro.note} />
+          </aside>
+        )
+      }
+    </div>
+  </section>
+
+  <section class="section section--surface" aria-labelledby="services-heading">
+    <div class="container">
+      <div class="section-heading">
+        <h2 id="services-heading">{services.heading}</h2>
+        <Markdown content={services.intro} />
+      </div>
+      <ul class="grid-cards">
+        {
+          services.cards.map((card) => (
+            <li class="card service-card">
+              <h3>{card.title}</h3>
+              <Markdown content={card.text} />
+              <a class="link-strong" href={pageHref(card.page)}>
+                {card.linkLabel}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  {
+    practitioner.show && (
+      <section class="section" aria-labelledby="practitioner-heading">
+        <div class="container practitioner-grid">
+          <PhotoFrame image={about.practitioner.photo} alt={about.practitioner.photoAlt} ratio="1 / 1" offset="left" tone="accent-2" sizes="(min-width: 56rem) 22rem, 80vw" />
+          <div>
+            <h2 id="practitioner-heading">{practitioner.heading}</h2>
+            <Markdown content={practitioner.text} />
+            <a class="link-strong" href={pageHref('about')}>
+              {practitioner.linkLabel} <span aria-hidden="true">→</span>
+            </a>
+          </div>
+        </div>
+      </section>
+    )
+  }
+
+  {
+    values.show && about.values.items.length > 0 && (
+      <section class="section section--surface-2" aria-labelledby="values-heading">
+        <div class="container">
+          <h2 id="values-heading" class="section-heading">
+            {values.heading}
+          </h2>
+          <ValuesList items={about.values.items} />
+        </div>
+      </section>
+    )
+  }
+
+  <ContactPrompt />
+</BaseLayout>
+
+<style>
+  .hero-grid,
+  .intro-grid,
+  .practitioner-grid {
+    display: grid;
+    gap: var(--space-xl);
+    align-items: center;
+  }
+  .hero :global(.lead) {
+    margin-block: var(--space-m) var(--space-l);
+  }
+  @media (min-width: 56rem) {
+    .hero-grid {
+      grid-template-columns: 1.15fr 1fr;
+    }
+    .intro-grid {
+      grid-template-columns: 1.4fr 1fr;
+    }
+    .practitioner-grid {
+      grid-template-columns: minmax(16rem, 22rem) 1fr;
+      gap: var(--space-2xl);
+    }
+  }
+  .why-card {
+    background: var(--c-card);
+    border: 2px solid var(--c-accent);
+    border-radius: var(--radius-l);
+    padding: var(--space-l);
+    --bird-fill: var(--c-accent);
+    --wing-fill: var(--c-accent-2);
+    --leaf-fill: var(--c-accent-2);
+  }
+  .why-card :global(svg) {
+    margin-bottom: var(--space-s);
+  }
+  .service-card {
+    display: flex;
+    flex-direction: column;
+  }
+  .service-card .link-strong {
+    margin-top: auto;
+  }
+</style>

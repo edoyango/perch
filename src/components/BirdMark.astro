@@ -1,0 +1,51 @@
+---
+/**
+ * Perch logo mark: a line-art bird sitting on a branch.
+ * Decorative by default; pass `title` to expose it to assistive tech.
+ */
+interface Props {
+  size?: number;
+  title?: string;
+  class?: string;
+}
+const { size = 56, title, class: className } = Astro.props;
+const width = size;
+const height = Math.round((size * 90) / 140);
+---
+
+<svg
+  class:list={['bird-mark', className]}
+  viewBox="0 0 140 90"
+  width={width}
+  height={height}
+  role={title ? 'img' : undefined}
+  aria-hidden={title ? undefined : 'true'}
+  focusable="false"
+>
+  {title && <title>{title}</title>}
+  <g fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
+    <!-- branch -->
+    <path d="M6 74 C40 70 82 73 122 64" />
+    <path d="M100 69 C106 62 112 58 118 56" />
+    <path class="leaf" d="M118 56 C120 48 127 44 134 45 C132 53 126 57 118 56 Z" />
+    <path class="leaf" d="M30 72 C28 79 32 84 39 85 C40 79 37 74 30 72 Z" />
+    <!-- bird -->
+    <path class="body" d="M20 60 L40 52 C41 39 52 31 66 31 C70 21 85 17 91 26 C95 32 94 40 89 45 C87 57 76 66 60 66 C52 66 46 63 41 59 Z" />
+    <path d="M93 30 L101 33.5 L92.5 36.5" />
+    <path class="wing" d="M80 45 C71 42 59 45 51 53 C62 57 74 54 80 45 Z" />
+    <path d="M62 66 L60 72 M72 64 L72 71" />
+  </g>
+  <circle cx="83" cy="29.5" r="2.4" fill="currentColor" />
+</svg>
+
+<style>
+  .bird-mark .body {
+    fill: var(--bird-fill, transparent);
+  }
+  .bird-mark .leaf {
+    fill: var(--leaf-fill, transparent);
+  }
+  .bird-mark .wing {
+    fill: var(--wing-fill, transparent);
+  }
+</style>

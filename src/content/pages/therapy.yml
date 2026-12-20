@@ -1,0 +1,20 @@
+seo:
+  title: Therapy
+  description: Individual therapy for children from age 3, teenagers and young adults, plus parenting support, at Perch Psychology.
+navLabel: Therapy
+heading: Therapy
+intro: Individual therapy for children (from age 3), teenagers and young adults, and support for the parents and carers around them.
+image: ../../assets/images/therapy.jpg
+imageAlt: A young girl drawing at a table, with a teddy bear sitting beside her.
+online:
+  show: false
+  heading: Online sessions
+  intro: Video sessions are a good fit for many people — young people included. Some even find them easier than meeting face to face.
+  points:
+    - title: Comfort
+      text: Being somewhere familiar can help people feel at ease, and feeling comfortable makes it easier to open up.
+    - title: Convenience
+      text: No travel means scheduling is often simpler. Join from a private space at home, school or work — wherever works best.
+    - title: Familiarity
+      text: Plenty of young people already chat by video every day, so it can feel natural and less intimidating.
+  closing: Not sure? You're welcome to try a session and see how it feels. Different formats suit different people — what matters is finding what works for you.

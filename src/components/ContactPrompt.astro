@@ -1,0 +1,36 @@
+---
+/** "Ready to talk?" band shown near the bottom of most pages. Text lives in Site settings. */
+import { getSingle } from '../lib/content';
+import { pageHref } from '../lib/urls';
+import BirdMark from './BirdMark.astro';
+import Markdown from './Markdown.astro';
+
+const { contactPrompt } = await getSingle('site');
+---
+
+<section class="contact-prompt section" aria-labelledby="contact-prompt-heading">
+  <div class="container contact-prompt-inner">
+    <BirdMark size={96} class="contact-prompt-bird" />
+    <h2 id="contact-prompt-heading">{contactPrompt.heading}</h2>
+    <Markdown content={contactPrompt.text} />
+    <a class="btn" href={pageHref('contact')}>{contactPrompt.buttonLabel}</a>
+  </div>
+</section>
+
+<style>
+  .contact-prompt-inner {
+    display: grid;
+    justify-items: center;
+    text-align: center;
+    gap: var(--space-xs);
+  }
+  .contact-prompt-inner :global(.prose) {
+    margin-bottom: var(--space-m);
+  }
+  .contact-prompt :global(.contact-prompt-bird) {
+    color: var(--c-ink);
+    --bird-fill: var(--c-accent);
+    --wing-fill: var(--c-accent-2);
+    --leaf-fill: var(--c-accent-2);
+  }
+</style>

@@ -1,0 +1,40 @@
+---
+import type { GetStaticPaths } from 'astro';
+import { getCollection, type CollectionEntry } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Markdown from '../components/Markdown.astro';
+import { pageKeys } from '../content.config';
+import type { PageKey } from '../lib/urls';
+
+export const getStaticPaths = (async () => {
+  const pages = await getCollection('legal');
+  return pages.map((entry) => ({ params: { legal: entry.id }, props: { entry } }));
+}) satisfies GetStaticPaths;
+
+interface Props {
+  entry: CollectionEntry<'legal'>;
+}
+const { entry } = Astro.props;
+const { title, description, lastUpdated } = entry.data;
+const current = (pageKeys as readonly string[]).includes(entry.id) ? (entry.id as PageKey) : undefined;
+const updated = lastUpdated
+  ? new Date(`${lastUpdated}T00:00:00`).toLocaleDateString('en-AU', { day: 'numeric', month: 'long', year: 'numeric' })
+  : '';
+---
+
+<BaseLayout title={title} description={description} current={current}>
+  <article class="section section--tight">
+    <div class="container">
+      <h1>{title}</h1>
+      {updated && <p class="updated">Last updated {updated}</p>}
+      <Markdown content={entry.body} />
+    </div>
+  </article>
+</BaseLayout>
+
+<style>
+  .updated {
+    color: var(--c-ink-muted);
+    margin-bottom: var(--space-l);
+  }
+</style>

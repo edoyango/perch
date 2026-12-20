@@ -1,0 +1,17 @@
+siteName: Perch Psychology
+tagline: Psychology for young people and families
+description: Perch Psychology offers therapy, assessments and parenting support for children, teenagers, young adults and their families in Melbourne and online.
+contact:
+  email: hello@example.com
+  phone: 0491 570 156
+  address: '[Street address], [Suburb] VIC [Postcode]'
+socials:
+  - label: Instagram
+    url: ''
+contactPrompt:
+  heading: Ready to talk?
+  text: Send us an email to tell us a little about what's going on. We'll get back to you to talk through whether Perch is the right fit and what the next steps look like.
+  buttonLabel: Get in touch
+analytics:
+  goatcounterCode: ''
+allowIndexing: false

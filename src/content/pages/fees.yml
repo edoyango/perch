@@ -1,0 +1,52 @@
+seo:
+  title: Fees & referrals
+  description: Fees, referrals and rebate options for therapy, assessments and supervision at Perch Psychology.
+navLabel: Fees
+heading: Fees & referrals
+intro: You don't need a referral to make an appointment. A referral can, however, reduce your out-of-pocket costs — see the options below.
+image: ''
+imageAlt: ''
+fees:
+  heading: Fees
+  intro: Placeholder fees — replace with current fees before launch.
+  items:
+    - service: Therapy session
+      duration: 50 minutes
+      price: $[amount]
+      note: ''
+    - service: Parent consultation
+      duration: 50 minutes
+      price: $[amount]
+      note: ''
+    - service: Autism assessment
+      duration: Full assessment and report
+      price: $[amount]
+      note: ''
+    - service: ADHD assessment
+      duration: Full assessment and report
+      price: $[amount]
+      note: ''
+    - service: Cognitive assessment
+      duration: Full assessment and report
+      price: $[amount]
+      note: ''
+    - service: Educational assessment
+      duration: Full assessment and report
+      price: $[amount]
+      note: ''
+    - service: Clinical supervision (individual)
+      duration: 60 minutes
+      price: $[amount]
+      note: ''
+  footnote: For a detailed fee and rebate schedule, please email us.
+referrals:
+  heading: Referrals & rebates
+  intro: 'If you would like to reduce your out-of-pocket costs, you may be able to use one of these:'
+  options:
+    - title: Medicare
+      text: Talk to your GP, paediatrician or psychiatrist about whether a referral and mental health treatment plan is right for you.
+    - title: Private health insurance
+      text: Check with your fund whether psychology is included in your extras cover and how much you can claim.
+    - title: National Disability Insurance Scheme (NDIS)
+      text: Please get in touch to talk about your plan and how it is managed.
+  closing: ''

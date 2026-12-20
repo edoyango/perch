@@ -1,0 +1,89 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Markdown from '../components/Markdown.astro';
+import PageIntro from '../components/PageIntro.astro';
+import { getSingle } from '../lib/content';
+import { telHref } from '../lib/urls';
+
+const site = await getSingle('site');
+const page = await getSingle('contact');
+const { email, phone, location, hello, comingSoon } = page;
+---
+
+<BaseLayout title={page.seo.title} description={page.seo.description} current="contact" shareImage={page.image}>
+  <PageIntro heading={page.heading} intro={page.intro} image={page.image} imageAlt={page.imageAlt} />
+
+  <section class="section section--surface" aria-labelledby="contact-details-heading">
+    <div class="container">
+      <h2 id="contact-details-heading" class="visually-hidden">Contact details</h2>
+      <ul class="grid-cards contact-cards">
+        <li class="card">
+          <h3>{email.heading}</h3>
+          <p class="detail"><a href={`mailto:${site.contact.email}`}>{site.contact.email}</a></p>
+          <Markdown content={email.note} />
+        </li>
+        <li class="card">
+          <h3>{phone.heading}</h3>
+          <p class="detail"><a href={telHref(site.contact.phone)}>{site.contact.phone}</a></p>
+          <Markdown content={phone.note} />
+        </li>
+        {
+          location.show && site.contact.address && (
+            <li class="card">
+              <h3>{location.heading}</h3>
+              <p class="detail">{site.contact.address}</p>
+              <Markdown content={location.note} />
+            </li>
+          )
+        }
+      </ul>
+      <p class="urgent">
+        Need urgent help? Perch Psychology is not a crisis service. In an emergency call <a href="tel:000">000</a>, or see
+        the <a href="#crisis-heading">support services listed below</a>.
+      </p>
+    </div>
+  </section>
+
+  {
+    hello.show && (
+      <section class="section" aria-labelledby="hello-heading">
+        <div class="container">
+          <h2 id="hello-heading">{hello.heading}</h2>
+          <Markdown content={hello.text} />
+        </div>
+      </section>
+    )
+  }
+
+  {
+    comingSoon.show && comingSoon.items.length > 0 && (
+      <section class="section section--surface-2" aria-labelledby="coming-soon-heading">
+        <div class="container">
+          <h2 id="coming-soon-heading" class="section-heading">
+            {comingSoon.heading}
+          </h2>
+          <ul class="grid-cards">
+            {comingSoon.items.map((item) => (
+              <li class="card">
+                <h3>{item.title}</h3>
+                <Markdown content={item.text} />
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+    )
+  }
+</BaseLayout>
+
+<style>
+  .detail {
+    font-size: var(--step-1);
+    font-weight: 700;
+    overflow-wrap: anywhere;
+  }
+  .urgent {
+    margin: var(--space-l) 0 0;
+    max-width: var(--measure);
+  }
+</style>

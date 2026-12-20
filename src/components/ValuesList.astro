@@ -1,0 +1,41 @@
+---
+/** The practice values (edited on the About page) as a row of cards. */
+import Markdown from './Markdown.astro';
+
+interface Props {
+  items: { title: string; text: string }[];
+  headingLevel?: 'h3' | 'h4';
+}
+const { items, headingLevel: Heading = 'h3' } = Astro.props;
+---
+
+<ul class="grid-cards values">
+  {
+    items.map((value) => (
+      <li class="card value">
+        <svg class="value-leaf" viewBox="0 0 40 28" aria-hidden="true" focusable="false">
+          <path
+            d="M3 25 C6 10 20 3 37 4 C35 18 22 26 3 25 Z M3 25 C14 17 22 12 30 9"
+            fill="var(--c-accent)"
+            stroke="var(--c-line)"
+            stroke-width="2.4"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+        </svg>
+        <Heading>{value.title}</Heading>
+        <Markdown content={value.text} />
+      </li>
+    ))
+  }
+</ul>
+
+<style>
+  .value {
+    border-top: 0;
+  }
+  .value-leaf {
+    width: 2.5rem;
+    margin-bottom: var(--space-s);
+  }
+</style>

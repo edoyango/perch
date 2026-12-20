@@ -1,0 +1,89 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ContactPrompt from '../components/ContactPrompt.astro';
+import Markdown from '../components/Markdown.astro';
+import PageIntro from '../components/PageIntro.astro';
+import ServiceBlock from '../components/ServiceBlock.astro';
+import { getServices, getSingle } from '../lib/content';
+import { slugify } from '../lib/urls';
+
+const page = await getSingle('assessments');
+const assessments = await getServices('assessment');
+---
+
+<BaseLayout title={page.seo.title} description={page.seo.description} current="assessments" shareImage={page.image}>
+  <PageIntro heading={page.heading} intro={page.intro} image={page.image} imageAlt={page.imageAlt}>
+    {
+      assessments.length > 1 && (
+        <nav class="jump" aria-label="Assessments on this page">
+          <ul>
+            {assessments.map((a) => (
+              <li>
+                <a href={`#${slugify(a.data.title)}`}>{a.data.title}</a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      )
+    }
+  </PageIntro>
+
+  <section class="section section--surface" aria-labelledby="assessment-types-heading">
+    <div class="container">
+      <h2 id="assessment-types-heading" class="visually-hidden">Types of assessment</h2>
+      {
+        page.bookingNote && (
+          <div class="booking-note">
+            <Markdown content={page.bookingNote} />
+          </div>
+        )
+      }
+      <div class="assessment-grid">
+        {assessments.map((service) => <ServiceBlock service={service} variant="card" />)}
+      </div>
+    </div>
+  </section>
+
+  <ContactPrompt />
+</BaseLayout>
+
+<style>
+  .jump ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-xs);
+    list-style: none;
+    padding: 0;
+    margin: var(--space-m) 0 0;
+  }
+  .jump a {
+    display: inline-block;
+    padding: 0.35em 0.9em;
+    border: 2px solid var(--c-accent-2);
+    border-radius: 999px;
+    font-weight: 600;
+    text-decoration: none;
+    color: var(--c-ink);
+    background: var(--c-card);
+  }
+  .jump a:hover {
+    border-color: var(--c-link);
+  }
+  .booking-note {
+    background: var(--c-card);
+    border-left: 6px solid var(--c-line);
+    border-radius: var(--radius-s);
+    padding: var(--space-s) var(--space-m);
+    margin-bottom: var(--space-l);
+    max-width: var(--measure);
+    font-weight: 600;
+  }
+  .assessment-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 26rem), 1fr));
+    gap: var(--space-m);
+  }
+  .assessment-grid :global(.service) {
+    scroll-margin-top: var(--space-m);
+  }
+</style>

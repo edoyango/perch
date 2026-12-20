@@ -1,0 +1,56 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ContactPrompt from '../components/ContactPrompt.astro';
+import Markdown from '../components/Markdown.astro';
+import PageIntro from '../components/PageIntro.astro';
+import ServiceBlock from '../components/ServiceBlock.astro';
+import { getServices, getSingle } from '../lib/content';
+
+const page = await getSingle('therapy');
+const services = await getServices('therapy');
+const { online } = page;
+---
+
+<BaseLayout title={page.seo.title} description={page.seo.description} current="therapy" shareImage={page.image}>
+  <PageIntro heading={page.heading} intro={page.intro} image={page.image} imageAlt={page.imageAlt} />
+
+  {
+    services.map((service, i) => (
+      <section class:list={['section', i % 2 === 0 ? 'section--surface' : '']}>
+        <div class="container">
+          <ServiceBlock service={service} />
+        </div>
+      </section>
+    ))
+  }
+
+  {
+    online.show && (
+      <section class="section section--surface-2" aria-labelledby="online-heading">
+        <div class="container">
+          <div class="section-heading">
+            <h2 id="online-heading">{online.heading}</h2>
+            <Markdown content={online.intro} />
+          </div>
+          <ul class="grid-cards">
+            {online.points.map((point) => (
+              <li class="card">
+                <h3>{point.title}</h3>
+                <Markdown content={point.text} />
+              </li>
+            ))}
+          </ul>
+          <Markdown content={online.closing} class="online-closing" />
+        </div>
+      </section>
+    )
+  }
+
+  <ContactPrompt />
+</BaseLayout>
+
+<style>
+  .section :global(.online-closing) {
+    margin-top: var(--space-l);
+  }
+</style>

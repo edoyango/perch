@@ -1,0 +1,373 @@
+---
+/**
+ * DEV ONLY — injected by astro.config.mjs when running `npm run dev`.
+ * Compares three soft yellow + blue palettes on a miniature version of the site.
+ */
+import '../styles/global.css';
+import BirdMark from '../components/BirdMark.astro';
+import BranchDivider from '../components/BranchDivider.astro';
+
+const palettes = [
+  {
+    id: 'a',
+    name: 'A — Butter Morning',
+    summary: 'Yellow-led. Cream page with butter and powder-blue sections, navy buttons and footer.',
+    swatches: [
+      ['Page', '#fff9e8'], ['Section', '#fbe7a6'], ['Section 2', '#d6e6f4'], ['Text', '#1f2d45'],
+      ['Links', '#2f5e8c'], ['Accent', '#f3cf6b'], ['Accent 2', '#a9c8e6'], ['Footer', '#1f2d45'],
+    ],
+  },
+  {
+    id: 'b',
+    name: 'B — Clear Sky',
+    summary: 'Blue-led. Pale sky page with soft blue sections, butter-yellow buttons, navy footer.',
+    swatches: [
+      ['Page', '#f4f8fc'], ['Section', '#dce9f6'], ['Section 2', '#fff3cc'], ['Text', '#17284a'],
+      ['Links', '#2a5a94'], ['Accent', '#ffdf85'], ['Accent 2', '#b7d2ee'], ['Footer', '#17284a'],
+    ],
+  },
+  {
+    id: 'c',
+    name: 'C — Sun & Shade',
+    summary: 'Balanced. Sections alternate cream and pale blue, warm-yellow buttons, mid-blue footer.',
+    swatches: [
+      ['Page', '#fffaeb'], ['Section', '#e7f0f9'], ['Section 2', '#fffaeb'], ['Text', '#1c2b40'],
+      ['Links', '#2c5d8f'], ['Accent', '#f4cf5d'], ['Accent 2', '#7fa6cf'], ['Footer', '#2c4a6e'],
+    ],
+  },
+];
+---
+
+<html lang="en-AU" data-palette="a">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <link rel="icon" type="image/svg+xml" href={`${import.meta.env.BASE_URL.replace(/\/?$/, '/')}favicon.svg`} />
+    <title>Palette options — Perch Psychology (dev only)</title>
+  </head>
+  <body>
+    <header class="intro">
+      <h1>Palette options</h1>
+      <p>
+        Three soft yellow and blue directions shown on a miniature version of the site. Text colours meet WCAG AA
+        contrast on every background they sit on. Pick one (or mix: e.g. “B, with A’s navy buttons”).
+      </p>
+      <nav aria-label="Jump to palette">
+        {palettes.map((p) => <a href={`#palette-${p.id}`}>{p.name}</a>)}
+      </nav>
+    </header>
+
+    {
+      palettes.map((p) => (
+        <section class="option" id={`palette-${p.id}`} data-palette={p.id} aria-labelledby={`h-${p.id}`}>
+          <div class="option-head">
+            <h2 id={`h-${p.id}`}>{p.name}</h2>
+            <p>{p.summary}</p>
+            <ul class="swatches">
+              {p.swatches.map(([label, hex]) => (
+                <li>
+                  <span class="chip" style={`background:${hex}`} />
+                  <span>
+                    {label}
+                    <br />
+                    <code>{hex}</code>
+                  </span>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div class="mini-site">
+            <div class="m-header">
+              <a class="m-logo" href="#">
+                <BirdMark size={64} />
+                <span>Perch Psychology</span>
+              </a>
+              <ul class="m-nav">
+                <li><a href="#">About</a></li>
+                <li><a href="#">Therapy</a></li>
+                <li><a href="#">Assessments</a></li>
+                <li><a href="#">Fees</a></li>
+                <li><a href="#">Contact</a></li>
+              </ul>
+            </div>
+
+            <div class="m-hero">
+              <div class="m-hero-text">
+                <p class="eyebrow">Psychology for young people &amp; families</p>
+                <h3 class="m-h1">A steady place to land.</h3>
+                <p>
+                  Warm, practical support for children, teens and the grown-ups around them — therapy, assessments and
+                  parenting support, at a pace that suits your family.
+                </p>
+                <div class="m-actions">
+                  <a class="btn" href="#">Get in touch</a>
+                  <a class="link-arrow" href="#">See our services →</a>
+                </div>
+              </div>
+              <div class="m-hero-media">
+                <div class="photo-frame">
+                  <div class="photo-placeholder">Stock photo<br />(parent &amp; child, 4:5)</div>
+                </div>
+              </div>
+            </div>
+
+            <BranchDivider />
+
+            <div class="m-section surface">
+              <h3 class="m-h2">How we can help</h3>
+              <div class="m-cards">
+                <article class="m-card">
+                  <h4>Therapy</h4>
+                  <p>Individual sessions for children (3+), teens and young adults.</p>
+                  <a href="#">Learn more</a>
+                </article>
+                <article class="m-card">
+                  <h4>Assessments</h4>
+                  <p>Autism, ADHD, cognitive and educational assessments.</p>
+                  <a href="#">Learn more</a>
+                </article>
+                <article class="m-card">
+                  <h4>Supervision</h4>
+                  <p>Individual and group supervision for psychologists.</p>
+                  <a href="#">Learn more</a>
+                </article>
+              </div>
+            </div>
+
+            <div class="m-section surface-2">
+              <h3 class="m-h2">What we value</h3>
+              <ul class="m-values">
+                <li><strong>Belonging</strong> — every background, body and brain is welcome.</li>
+                <li><strong>Connection</strong> — a warm, judgement-free relationship comes first.</li>
+                <li><strong>Play</strong> — room for fidgeting, imagination and humour.</li>
+              </ul>
+            </div>
+
+            <div class="m-footer">
+              <BirdMark size={40} />
+              <p class="m-ack">
+                <strong>Acknowledgement of Country.</strong> Perch Psychology acknowledges the Wurundjeri Woi-wurrung
+                people of the Kulin Nation, the Traditional Owners of the land on which we work…
+              </p>
+              <div class="m-crisis">
+                <p><strong>Need help now?</strong> We are not a crisis service. In an emergency call <a href="#">000</a>.</p>
+                <p>Lifeline <a href="#">13 11 14</a> · Kids Helpline <a href="#">1800 55 1800</a> · 13YARN <a href="#">13 92 76</a></p>
+              </div>
+            </div>
+          </div>
+        </section>
+      ))
+    }
+  </body>
+</html>
+
+<style>
+  body {
+    background: #f6f6f4;
+    color: #1d2433;
+  }
+  .intro {
+    max-width: 60rem;
+    margin: 0 auto;
+    padding: var(--space-xl) var(--space-m) var(--space-m);
+  }
+  .intro h1 {
+    font-size: var(--step-3);
+  }
+  .intro nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-m);
+  }
+  .option {
+    max-width: 72rem;
+    margin: var(--space-xl) auto;
+    padding: 0 var(--space-m);
+  }
+  .option-head h2 {
+    font-size: var(--step-2);
+    margin-bottom: var(--space-2xs);
+  }
+  .swatches {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(8.5rem, 1fr));
+    gap: var(--space-s);
+    font-size: var(--step--1);
+  }
+  .swatches li {
+    display: flex;
+    align-items: center;
+    gap: var(--space-xs);
+  }
+  .chip {
+    width: 2.25rem;
+    height: 2.25rem;
+    border-radius: 50%;
+    border: 1px solid rgb(0 0 0 / 0.15);
+    flex: none;
+  }
+
+  /* ---------- mini site ---------- */
+  .mini-site {
+    background: var(--c-bg);
+    color: var(--c-ink);
+    border-radius: var(--radius-l);
+    overflow: hidden;
+    box-shadow: 0 1px 3px rgb(0 0 0 / 0.08), 0 12px 32px rgb(0 0 0 / 0.06);
+  }
+  .mini-site a:not(.btn) {
+    color: var(--c-link);
+  }
+  .m-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-m);
+    padding: var(--space-m) var(--space-l);
+  }
+  .m-logo {
+    display: flex;
+    align-items: center;
+    gap: var(--space-xs);
+    font-weight: 700;
+    font-size: var(--step-1);
+    text-decoration: none;
+    color: var(--c-ink) !important;
+    --bird-fill: var(--c-accent);
+    --leaf-fill: var(--c-accent-2);
+    --wing-fill: var(--c-accent-2);
+  }
+  .m-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-m);
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .m-nav a {
+    color: var(--c-ink) !important;
+    text-decoration: none;
+    font-weight: 600;
+  }
+  .m-hero {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: var(--space-xl);
+    align-items: center;
+    padding: var(--space-xl) var(--space-l) var(--space-l);
+  }
+  @media (max-width: 48rem) {
+    .m-hero {
+      grid-template-columns: 1fr;
+    }
+  }
+  .eyebrow {
+    font-weight: 700;
+    color: var(--c-ink-muted);
+    letter-spacing: 0.02em;
+    margin-bottom: var(--space-xs);
+  }
+  .m-h1 {
+    font-size: var(--step-4);
+  }
+  .m-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-m);
+  }
+  .btn {
+    display: inline-block;
+    background: var(--c-btn-bg);
+    color: var(--c-btn-ink);
+    font-weight: 700;
+    padding: 0.8em 1.4em;
+    border-radius: 999px;
+    border: 2px solid var(--c-ink);
+    text-decoration: none;
+  }
+  .link-arrow {
+    font-weight: 700;
+  }
+  .photo-frame {
+    position: relative;
+    max-width: 20rem;
+    margin-inline: auto;
+    padding: 0 var(--space-m) var(--space-m) 0;
+  }
+  .photo-frame::before {
+    content: '';
+    position: absolute;
+    inset: var(--space-m) 0 0 var(--space-m);
+    background: var(--c-accent);
+    border-radius: var(--radius-l);
+  }
+  .photo-placeholder {
+    position: relative;
+    aspect-ratio: 4 / 5;
+    border-radius: var(--radius-l);
+    background: var(--c-accent-2);
+    display: grid;
+    place-items: center;
+    text-align: center;
+    font-weight: 700;
+    color: var(--c-ink);
+  }
+  .m-section {
+    padding: var(--space-xl) var(--space-l);
+  }
+  .m-h2 {
+    font-size: var(--step-3);
+  }
+  .surface {
+    background: var(--c-surface);
+  }
+  .surface-2 {
+    background: var(--c-surface-2);
+  }
+  .m-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+    gap: var(--space-m);
+  }
+  .m-card {
+    background: var(--c-card);
+    border-radius: var(--radius-m);
+    padding: var(--space-m) var(--space-m) var(--space-s);
+    border-top: 6px solid var(--c-accent-2);
+  }
+  .m-card h4 {
+    font-size: var(--step-1);
+    margin-bottom: var(--space-2xs);
+  }
+  .m-values {
+    padding-left: 1.2em;
+  }
+  .m-values li {
+    margin-bottom: var(--space-xs);
+  }
+  .m-footer {
+    background: var(--c-footer-bg);
+    color: var(--c-footer-ink);
+    padding: var(--space-l);
+    --bird-fill: transparent;
+    --leaf-fill: var(--c-footer-link);
+  }
+  .m-footer a {
+    color: var(--c-footer-link) !important;
+  }
+  .m-ack {
+    max-width: var(--measure);
+    margin-top: var(--space-s);
+  }
+  .m-crisis {
+    border-top: 1px solid color-mix(in srgb, var(--c-footer-ink) 30%, transparent);
+    padding-top: var(--space-m);
+  }
+</style>

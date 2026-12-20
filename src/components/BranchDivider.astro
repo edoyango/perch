@@ -1,0 +1,37 @@
+---
+/** A long, gently curving branch with a few leaves, used between sections. Decorative. */
+interface Props {
+  class?: string;
+  flip?: boolean;
+}
+const { class: className, flip = false } = Astro.props;
+---
+
+<div class:list={['branch-divider', className, { flip }]} aria-hidden="true">
+  <svg viewBox="0 0 600 48" preserveAspectRatio="xMidYMid meet" focusable="false">
+    <g fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M8 30 C120 18 220 38 330 26 C420 16 500 22 592 14" />
+      <path d="M140 25 C150 16 160 12 170 11" />
+      <path class="leaf" d="M170 11 C176 4 186 2 193 4 C189 11 180 14 170 11 Z" />
+      <path d="M380 21 C388 30 396 34 406 36" />
+      <path class="leaf" d="M406 36 C414 32 424 34 429 40 C421 44 412 42 406 36 Z" />
+      <path class="leaf" d="M262 31 C258 39 262 45 269 47 C271 40 268 34 262 31 Z" />
+      <path class="leaf" d="M520 19 C526 11 535 9 542 11 C537 18 528 21 520 19 Z" />
+    </g>
+  </svg>
+</div>
+
+<style>
+  .branch-divider {
+    color: var(--c-line);
+    max-width: 36rem;
+    margin-inline: auto;
+    opacity: 0.85;
+  }
+  .branch-divider .leaf {
+    fill: var(--c-accent);
+  }
+  .branch-divider.flip svg {
+    transform: scaleX(-1);
+  }
+</style>

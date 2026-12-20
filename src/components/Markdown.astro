@@ -1,0 +1,14 @@
+---
+import { renderInline, renderMarkdown } from '../lib/markdown';
+
+interface Props {
+  content?: string;
+  /** Render without wrapping <p> tags (for list items, short notes). */
+  inline?: boolean;
+  class?: string;
+}
+const { content = '', inline = false, class: className } = Astro.props;
+const html = inline ? renderInline(content) : renderMarkdown(content);
+---
+
+{content && (inline ? <Fragment set:html={html} /> : <div class:list={['prose', className]} set:html={html} />)}

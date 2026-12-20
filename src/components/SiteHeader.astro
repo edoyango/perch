@@ -1,0 +1,181 @@
+---
+import { getSingle } from '../lib/content';
+import { pageHref, type PageKey } from '../lib/urls';
+import BirdMark from './BirdMark.astro';
+
+interface Props {
+  current?: PageKey;
+}
+const { current } = Astro.props;
+
+const site = await getSingle('site');
+const navKeys = ['home', 'about', 'therapy', 'assessments', 'supervision', 'fees', 'contact'] as const;
+const labels = await Promise.all(navKeys.map(async (key) => (await getSingle(key)).navLabel));
+const nav = navKeys.map((key, i) => ({ key, label: labels[i]!, href: pageHref(key) }));
+---
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href={pageHref('home')}>
+      <BirdMark size={60} />
+      <span>{site.siteName}</span>
+    </a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+      <span class="menu-icon" aria-hidden="true"></span>
+      Menu
+    </button>
+    <nav id="site-nav" class="site-nav" aria-label="Main">
+      <ul>
+        {
+          nav.map((item) => (
+            <li>
+              <a href={item.href} aria-current={item.key === current ? 'page' : undefined}>
+                {item.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<script>
+  const toggle = document.querySelector<HTMLButtonElement>('.menu-toggle');
+  const nav = document.getElementById('site-nav');
+  if (toggle && nav) {
+    const setOpen = (open: boolean) => {
+      toggle.setAttribute('aria-expanded', String(open));
+      nav.classList.toggle('is-open', open);
+    };
+    toggle.addEventListener('click', () => setOpen(toggle.getAttribute('aria-expanded') !== 'true'));
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true') {
+        setOpen(false);
+        toggle.focus();
+      }
+    });
+  }
+</script>
+
+<style>
+  .site-header {
+    padding-block: var(--space-m);
+  }
+  .header-inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-s) var(--space-m);
+  }
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-xs);
+    font-size: var(--step-1);
+    font-weight: 700;
+    color: var(--c-ink);
+    text-decoration: none;
+    --bird-fill: var(--c-accent);
+    --wing-fill: var(--c-accent-2);
+    --leaf-fill: var(--c-accent-2);
+  }
+  @media (max-width: 26rem) {
+    .brand {
+      font-size: 1.1rem;
+      gap: var(--space-2xs);
+    }
+    .brand :global(svg) {
+      width: 46px;
+    }
+  }
+  .site-nav ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2xs) var(--space-m);
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .site-nav a {
+    display: inline-block;
+    padding: var(--space-2xs) 0;
+    color: var(--c-ink);
+    font-weight: 600;
+    text-decoration: none;
+    border-bottom: 3px solid transparent;
+  }
+  .site-nav a:hover {
+    border-bottom-color: var(--c-accent-2);
+  }
+  .site-nav a[aria-current='page'] {
+    border-bottom-color: var(--c-accent);
+  }
+
+  /* Without JavaScript the menu is always visible and the toggle is hidden. */
+  .menu-toggle {
+    display: none;
+  }
+
+  @media (max-width: 63.99rem) {
+    :global(html.js) .menu-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      font: inherit;
+      font-weight: 700;
+      color: var(--c-ink);
+      background: transparent;
+      border: 2px solid var(--c-ink);
+      border-radius: 999px;
+      padding: 0.45em 1em;
+      cursor: pointer;
+    }
+    .menu-icon,
+    .menu-icon::before,
+    .menu-icon::after {
+      display: block;
+      width: 1.1em;
+      height: 2px;
+      background: currentColor;
+      border-radius: 2px;
+      position: relative;
+    }
+    .menu-icon::before,
+    .menu-icon::after {
+      content: '';
+      position: absolute;
+      left: 0;
+    }
+    .menu-icon::before {
+      top: -0.35em;
+    }
+    .menu-icon::after {
+      top: 0.35em;
+    }
+    .site-nav {
+      flex-basis: 100%;
+    }
+    :global(html.js) .site-nav:not(.is-open) {
+      display: none;
+    }
+    .site-nav ul {
+      flex-direction: column;
+      gap: 0;
+      padding-block: var(--space-xs);
+      border-top: 2px solid var(--c-accent);
+    }
+    .site-nav a {
+      display: block;
+      padding: var(--space-xs) 0;
+      border-bottom: 0;
+    }
+    .site-nav a[aria-current='page'] {
+      text-decoration: underline;
+      text-decoration-color: var(--c-accent);
+      text-decoration-thickness: 3px;
+      text-underline-offset: 0.3em;
+    }
+  }
+</style>

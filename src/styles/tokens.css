@@ -1,0 +1,97 @@
+/*
+ * Design tokens.
+ * Palette A (Butter Morning) is the site palette. B and C are kept only so the
+ * dev-only /palette page can still compare options; they are not used by the site.
+ * Every text/background pairing below meets WCAG AA (4.5:1) or better.
+ */
+
+:root {
+  /* Type */
+  --font-sans: 'Atkinson Hyperlegible Next Variable', 'Atkinson Hyperlegible', system-ui, sans-serif;
+  --step--1: clamp(0.9rem, 0.88rem + 0.1vw, 0.95rem);
+  --step-0: clamp(1.0625rem, 1.03rem + 0.15vw, 1.125rem);
+  --step-1: clamp(1.25rem, 1.18rem + 0.35vw, 1.45rem);
+  --step-2: clamp(1.5rem, 1.36rem + 0.7vw, 1.9rem);
+  --step-3: clamp(1.85rem, 1.6rem + 1.25vw, 2.6rem);
+  --step-4: clamp(2.2rem, 1.8rem + 2vw, 3.4rem);
+
+  /* Space */
+  --space-2xs: 0.25rem;
+  --space-xs: 0.5rem;
+  --space-s: 0.75rem;
+  --space-m: 1.25rem;
+  --space-l: 2rem;
+  --space-xl: 3rem;
+  --space-2xl: clamp(3.5rem, 2.5rem + 4vw, 6rem);
+
+  /* Shape */
+  --radius-s: 0.5rem;
+  --radius-m: 1rem;
+  --radius-l: 1.75rem;
+  --measure: 65ch;
+  --page-max: 72rem;
+
+  /* Motion: a single quick opacity fade on page load. */
+  --fade-duration: 250ms;
+}
+
+/* A — Butter Morning (chosen): yellow-led. Cream page, butter and powder-blue sections, navy buttons. */
+:root,
+[data-palette='a'] {
+  --c-bg: #fff9e8;
+  --c-surface: #fbe7a6;
+  --c-surface-2: #d6e6f4;
+  --c-card: #fffdf6;
+  --c-ink: #1f2d45;
+  --c-ink-muted: #4a5a73;
+  --c-link: #2f5e8c;
+  --c-accent: #f3cf6b;
+  --c-accent-2: #a9c8e6;
+  --c-line: #2f5e8c;
+  --c-btn-bg: #1f2d45;
+  --c-btn-ink: #fff9e8;
+  --c-footer-bg: #1f2d45;
+  --c-footer-ink: #fff9e8;
+  --c-footer-link: #fbe7a6;
+  --c-focus: #2f5e8c;
+}
+
+/* B — Clear Sky: blue-led. Pale sky page, soft blue sections, butter-yellow buttons. */
+[data-palette='b'] {
+  --c-bg: #f4f8fc;
+  --c-surface: #dce9f6;
+  --c-surface-2: #fff3cc;
+  --c-card: #ffffff;
+  --c-ink: #17284a;
+  --c-ink-muted: #475775;
+  --c-link: #2a5a94;
+  --c-accent: #ffdf85;
+  --c-accent-2: #b7d2ee;
+  --c-line: #2a5a94;
+  --c-btn-bg: #ffdf85;
+  --c-btn-ink: #17284a;
+  --c-footer-bg: #17284a;
+  --c-footer-ink: #f4f8fc;
+  --c-footer-link: #ffdf85;
+  --c-focus: #2a5a94;
+}
+
+/* C — Sun & Shade: balanced. Sections alternate cream and pale blue; warm yellow + mid-blue accents. */
+[data-palette='c'] {
+  --c-bg: #fffaeb;
+  --c-surface: #e7f0f9;
+  --c-surface-2: #fffaeb;
+  --c-card: #ffffff;
+  --c-ink: #1c2b40;
+  --c-ink-muted: #46566e;
+  --c-link: #2c5d8f;
+  --c-accent: #f4cf5d;
+  --c-accent-2: #7fa6cf;
+  --c-line: #2c5d8f;
+  --c-btn-bg: #f4cf5d;
+  --c-btn-ink: #1c2b40;
+  --c-footer-bg: #2c4a6e;
+  --c-footer-ink: #fffaeb;
+  --c-footer-link: #f4cf5d;
+  --c-focus: #2c5d8f;
+}

@@ -1,0 +1,109 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ContactPrompt from '../components/ContactPrompt.astro';
+import Markdown from '../components/Markdown.astro';
+import PageIntro from '../components/PageIntro.astro';
+import PhotoFrame from '../components/PhotoFrame.astro';
+import ValuesList from '../components/ValuesList.astro';
+import { getSingle } from '../lib/content';
+
+const page = await getSingle('about');
+const { practitioner, approaches, values } = page;
+---
+
+<BaseLayout title={page.seo.title} description={page.seo.description} current="about" shareImage={page.image}>
+  <PageIntro heading={page.heading} intro={page.intro} image={page.image} imageAlt={page.imageAlt} />
+
+  <section class="section practitioner" aria-labelledby="practitioner-heading">
+    <div class="container practitioner-grid">
+      <PhotoFrame image={practitioner.photo} alt={practitioner.photoAlt} ratio="4 / 5" offset="left" tone="accent-2" sizes="(min-width: 56rem) 24rem, 85vw" />
+      <div>
+        <h2 id="practitioner-heading">{practitioner.name}</h2>
+        {practitioner.role && <p class="role">{practitioner.role}</p>}
+        {
+          practitioner.credentials.length > 0 && (
+            <ul class="leaf-list credentials" aria-label="Qualifications and registration">
+              {practitioner.credentials.map((c) => (
+                <li>
+                  <Markdown content={c} inline />
+                </li>
+              ))}
+            </ul>
+          )
+        }
+        <Markdown content={practitioner.bio} />
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--surface" aria-labelledby="approaches-heading">
+    <div class="container">
+      <div class="section-heading">
+        <h2 id="approaches-heading">{approaches.heading}</h2>
+        <Markdown content={approaches.intro} />
+      </div>
+      <ul class="approach-list">
+        {
+          approaches.items.map((item) => (
+            <li>
+              <Markdown content={item} inline />
+            </li>
+          ))
+        }
+      </ul>
+      <Markdown content={approaches.closing} class="closing" />
+    </div>
+  </section>
+
+  {
+    values.items.length > 0 && (
+      <section class="section section--surface-2" aria-labelledby="values-heading">
+        <div class="container">
+          <h2 id="values-heading" class="section-heading">
+            {values.heading}
+          </h2>
+          <ValuesList items={values.items} />
+        </div>
+      </section>
+    )
+  }
+
+  <ContactPrompt />
+</BaseLayout>
+
+<style>
+  .practitioner-grid {
+    display: grid;
+    gap: var(--space-xl);
+    align-items: start;
+  }
+  @media (min-width: 56rem) {
+    .practitioner-grid {
+      grid-template-columns: minmax(16rem, 24rem) 1fr;
+      gap: var(--space-2xl);
+    }
+  }
+  .role {
+    font-size: var(--step-1);
+    color: var(--c-ink-muted);
+    font-weight: 600;
+  }
+  .credentials {
+    margin-bottom: var(--space-l);
+  }
+  .approach-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+    gap: var(--space-s);
+    list-style: none;
+    padding: 0;
+    margin: 0 0 var(--space-l);
+  }
+  .approach-list li {
+    background: var(--c-card);
+    border-radius: var(--radius-m);
+    padding: var(--space-s) var(--space-m);
+    font-weight: 600;
+    border-left: 6px solid var(--c-accent-2);
+  }
+</style>

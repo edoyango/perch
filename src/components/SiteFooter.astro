@@ -1,0 +1,223 @@
+---
+import { getSingle } from '../lib/content';
+import { pageHref, smsHref, telHref } from '../lib/urls';
+import BirdMark from './BirdMark.astro';
+import Markdown from './Markdown.astro';
+
+const site = await getSingle('site');
+const footer = await getSingle('footer');
+const { crisis } = footer;
+const socials = site.socials.filter((s) => s.url);
+const localServices = crisis.local.show ? crisis.local.services : [];
+const groups = [
+  ...crisis.groups,
+  ...(localServices.length ? [{ heading: crisis.local.heading, intro: crisis.local.intro, services: localServices }] : []),
+] as { heading: string; intro?: string; services: typeof localServices }[];
+
+const year = new Date().getFullYear();
+const checked = crisis.lastChecked
+  ? new Date(`${crisis.lastChecked}T00:00:00`).toLocaleDateString('en-AU', { day: 'numeric', month: 'long', year: 'numeric' })
+  : '';
+---
+
+<footer class="site-footer">
+  <div class="container">
+    <section class="acknowledgement" aria-labelledby="acknowledgement-heading">
+      <BirdMark size={72} class="footer-bird" />
+      <div>
+        <h2 id="acknowledgement-heading">{footer.acknowledgement.heading}</h2>
+        <Markdown content={footer.acknowledgement.text} />
+        {footer.inclusion && <Markdown content={footer.inclusion} class="inclusion" />}
+      </div>
+    </section>
+
+    <section class="crisis" aria-labelledby="crisis-heading">
+      <h2 id="crisis-heading">{crisis.heading}</h2>
+      <Markdown content={crisis.intro} class="crisis-intro" />
+      <p class="emergency">
+        <a href="tel:000">Call 000</a>
+        <span>Police, ambulance, fire</span>
+      </p>
+      {crisis.emergencyNote && <Markdown content={crisis.emergencyNote} class="emergency-note" />}
+      <div class="crisis-groups">
+        {
+          groups.map((group) => (
+            <div class="crisis-group">
+              <h3>{group.heading}</h3>
+              {group.intro && <Markdown content={group.intro} class="group-intro" />}
+              <ul>
+                {group.services.map((service) => (
+                  <li>
+                    <p class="service-name">
+                      {service.url ? <a href={service.url}>{service.name}</a> : service.name}
+                      {service.hours && <span class="hours">{service.hours}</span>}
+                    </p>
+                    {service.phone && (
+                      <p class="phone">
+                        <a href={telHref(service.phone)}>{service.phone}</a>
+                      </p>
+                    )}
+                    {service.sms && (
+                      <p class="sms">
+                        Text <a href={smsHref(service.sms)}>{service.sms}</a>
+                      </p>
+                    )}
+                    {service.description && <p class="desc">{service.description}</p>}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))
+        }
+      </div>
+      {checked && <p class="checked">Service details last checked {checked}.</p>}
+    </section>
+
+    <div class="footer-base">
+      <p class="footer-name">© {year} {site.siteName}</p>
+      <ul class="footer-links">
+        <li><a href={pageHref('privacy')}>Privacy</a></li>
+        <li><a href={pageHref('accessibility')}>Accessibility</a></li>
+        <li><a href={pageHref('complaints')}>Complaints &amp; feedback</a></li>
+        {
+          socials.map((s) => (
+            <li>
+              <a href={s.url}>{s.label}</a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    background: var(--c-footer-bg);
+    color: var(--c-footer-ink);
+    padding-block: var(--space-2xl) var(--space-l);
+  }
+  .site-footer :global(a) {
+    color: var(--c-footer-link);
+  }
+  .site-footer h2 {
+    font-size: var(--step-2);
+  }
+  .site-footer h3 {
+    font-size: var(--step-0);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    margin-bottom: var(--space-s);
+  }
+  .acknowledgement {
+    display: grid;
+    gap: var(--space-m);
+    padding-bottom: var(--space-xl);
+  }
+  @media (min-width: 48rem) {
+    .acknowledgement {
+      grid-template-columns: auto 1fr;
+      gap: var(--space-l);
+    }
+  }
+  .acknowledgement :global(.footer-bird) {
+    color: var(--c-footer-ink);
+    --leaf-fill: var(--c-footer-link);
+  }
+  .acknowledgement :global(.inclusion) {
+    margin-top: var(--space-m);
+  }
+  .crisis {
+    border-top: 1px solid color-mix(in srgb, var(--c-footer-ink) 30%, transparent);
+    padding-top: var(--space-xl);
+  }
+  .crisis :global(.crisis-intro) {
+    margin-bottom: var(--space-m);
+  }
+  .emergency {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: var(--space-2xs) var(--space-m);
+    margin-bottom: var(--space-m);
+  }
+  .crisis :global(.emergency-note) {
+    font-size: var(--step--1);
+    margin-bottom: var(--space-l);
+  }
+  .emergency a {
+    display: inline-block;
+    background: var(--c-footer-link);
+    color: var(--c-footer-bg);
+    font-size: var(--step-1);
+    font-weight: 700;
+    padding: 0.4em 1.1em;
+    border-radius: 999px;
+    text-decoration: none;
+  }
+  .emergency a:focus-visible {
+    outline-color: var(--c-footer-link);
+  }
+  .crisis-groups {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+    gap: var(--space-l) var(--space-xl);
+  }
+  .crisis-group ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    gap: var(--space-m);
+  }
+  .crisis-group :global(.group-intro) {
+    font-size: var(--step--1);
+  }
+  .crisis-group p {
+    margin: 0;
+  }
+  .service-name {
+    font-weight: 700;
+  }
+  .hours {
+    display: block;
+    font-weight: 400;
+    font-size: var(--step--1);
+  }
+  .phone a {
+    font-size: var(--step-1);
+    font-weight: 700;
+  }
+  .desc,
+  .sms {
+    font-size: var(--step--1);
+  }
+  .checked {
+    margin-top: var(--space-l);
+    font-size: var(--step--1);
+  }
+  .footer-base {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: var(--space-s) var(--space-l);
+    margin-top: var(--space-xl);
+    padding-top: var(--space-m);
+    border-top: 1px solid color-mix(in srgb, var(--c-footer-ink) 30%, transparent);
+    font-size: var(--step--1);
+  }
+  .footer-base p {
+    margin: 0;
+  }
+  .footer-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-xs) var(--space-m);
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .site-footer :focus-visible {
+    outline-color: var(--c-footer-link);
+  }
+</style>

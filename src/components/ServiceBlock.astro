@@ -1,0 +1,72 @@
+---
+/** One service (therapy, assessment, supervision or group) from the Services collection. */
+import type { CollectionEntry } from 'astro:content';
+import { slugify } from '../lib/urls';
+import Markdown from './Markdown.astro';
+import PhotoFrame from './PhotoFrame.astro';
+
+interface Props {
+  service: CollectionEntry<'services'>;
+  /** 'card' for grids (assessments), 'feature' for full-width sections. */
+  variant?: 'card' | 'feature';
+}
+const { service, variant = 'feature' } = Astro.props;
+const { title, summary, image, imageAlt, lists } = service.data;
+const id = slugify(title);
+const ListHeading = variant === 'card' ? 'h4' : 'h3';
+---
+
+<article class:list={['service', `service--${variant}`, { card: variant === 'card', 'has-image': image }]} id={id} aria-labelledby={`${id}-heading`}>
+  <div class="service-text">
+    {variant === 'card' ? <h3 id={`${id}-heading`}>{title}</h3> : <h2 id={`${id}-heading`}>{title}</h2>}
+    {summary && <Markdown content={summary} class="service-summary" />}
+    <Markdown content={service.body} />
+    {
+      lists.map((list) => (
+        <div class="service-list">
+          <ListHeading>{list.heading}</ListHeading>
+          <ul class="leaf-list">
+            {list.items.map((item) => (
+              <li>
+                <Markdown content={item} inline />
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))
+    }
+  </div>
+  {image && <PhotoFrame image={image} alt={imageAlt} ratio="4 / 3" tone="accent-2" />}
+</article>
+
+<style>
+  .service-text > :global(*) {
+    max-width: var(--measure);
+  }
+  .service :global(.service-summary) {
+    font-size: var(--step-1);
+    line-height: 1.5;
+    margin-bottom: var(--space-m);
+  }
+  .service--card :global(.service-summary) {
+    font-size: var(--step-0);
+  }
+  .service-list {
+    margin-top: var(--space-m);
+  }
+  .service-list h3,
+  .service-list h4 {
+    font-size: var(--step-1);
+  }
+  .service-list .leaf-list:last-child {
+    margin-bottom: 0;
+  }
+  @media (min-width: 56rem) {
+    .service--feature.has-image {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      gap: var(--space-xl);
+      align-items: start;
+    }
+  }
+</style>
