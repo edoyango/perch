@@ -35,6 +35,7 @@ export const pageKeys = [
   'assessments',
   'supervision',
   'fees',
+  'faq',
   'contact',
   'privacy',
   'accessibility',
@@ -259,6 +260,22 @@ const fees = defineCollection({
     }),
 });
 
+const faq = defineCollection({
+  loader: singleFile('pages', 'faq'),
+  // show: false leaves the page out of the build and the menu, keeping its content for later.
+  schema: ({ image }) =>
+    z.object({
+      show: flag(true),
+      ...pageIntro(image),
+      groups: list(
+        z.object({
+          heading: z.string(),
+          questions: list(z.object({ question: z.string(), answer: text() })),
+        }),
+      ),
+    }),
+});
+
 const contact = defineCollection({
   loader: singleFile('pages', 'contact'),
   schema: ({ image }) =>
@@ -314,6 +331,7 @@ export const collections = {
   assessments,
   supervision,
   fees,
+  faq,
   contact,
   services,
   legal,

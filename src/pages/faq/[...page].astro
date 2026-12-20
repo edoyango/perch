@@ -1,0 +1,142 @@
+---
+/**
+ * The FAQs page, served at /faq/.
+ * It is a rest-parameter route only so it can be left out of the build: when
+ * "Show this page on the website" is off in the CMS, getStaticPaths returns
+ * nothing, the page isn't built, and its content stays in the CMS for later.
+ *
+ * Questions use native <details> disclosures: keyboard and screen-reader
+ * friendly, and they work without JavaScript.
+ */
+import type { GetStaticPaths } from 'astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ContactPrompt from '../../components/ContactPrompt.astro';
+import Markdown from '../../components/Markdown.astro';
+import PageIntro from '../../components/PageIntro.astro';
+import { getSingle } from '../../lib/content';
+import { slugify } from '../../lib/urls';
+
+export const getStaticPaths = (async () => {
+  const { show } = await getSingle('faq');
+  return show ? [{ params: { page: undefined } }] : [];
+}) satisfies GetStaticPaths;
+
+const page = await getSingle('faq');
+const groups = page.groups
+  .filter((group) => group.questions.length > 0)
+  .map((group) => ({ ...group, id: `faq-${slugify(group.heading)}` }));
+---
+
+<BaseLayout title={page.seo.title} description={page.seo.description} current="faq" shareImage={page.image}>
+  <PageIntro heading={page.heading} intro={page.intro} image={page.image} imageAlt={page.imageAlt}>
+    {
+      groups.length > 1 && (
+        <nav class="jump" aria-label="Question topics">
+          <ul>
+            {groups.map((group) => (
+              <li>
+                <a href={`#${group.id}`}>{group.heading}</a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      )
+    }
+  </PageIntro>
+
+  <div class="section section--surface">
+    <div class="container">
+      <div class="faq-groups">
+        {
+          groups.map((group) => (
+            <section class="faq-group" aria-labelledby={group.id}>
+              <h2 id={group.id}>{group.heading}</h2>
+              <div class="faq-list">
+                {group.questions.map((item) => (
+                  <details class="faq-item">
+                    <summary>{item.question}</summary>
+                    <div class="faq-answer">
+                      <Markdown content={item.answer} />
+                    </div>
+                  </details>
+                ))}
+              </div>
+            </section>
+          ))
+        }
+      </div>
+    </div>
+  </div>
+
+  <ContactPrompt />
+</BaseLayout>
+
+<style>
+  .faq-groups {
+    display: grid;
+    gap: var(--space-2xl);
+    max-width: 52rem;
+  }
+  .faq-group {
+    scroll-margin-top: var(--space-m);
+  }
+  .faq-group h2 {
+    font-size: var(--step-2);
+    margin-bottom: var(--space-m);
+  }
+  .faq-list {
+    display: grid;
+    gap: var(--space-s);
+  }
+  .faq-item {
+    background: var(--c-card);
+    border-radius: var(--radius-m);
+    border-left: 6px solid var(--c-accent-2);
+  }
+  .faq-item[open] {
+    border-left-color: var(--c-accent);
+  }
+  summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-m);
+    padding: var(--space-m);
+    font-weight: 700;
+    font-size: var(--step-0);
+    cursor: pointer;
+    list-style: none;
+    border-radius: var(--radius-m);
+  }
+  summary::-webkit-details-marker {
+    display: none;
+  }
+  /* Plus sign that turns into a minus when open. Decorative: the open/closed
+     state is announced by the browser for <details>. */
+  summary::after {
+    content: '';
+    flex: none;
+    width: 1.6rem;
+    height: 1.6rem;
+    border: 2px solid var(--c-ink);
+    border-radius: 50%;
+    background:
+      linear-gradient(var(--c-ink), var(--c-ink)) center / 0.7rem 2px no-repeat,
+      linear-gradient(var(--c-ink), var(--c-ink)) center / 2px 0.7rem no-repeat,
+      var(--c-accent);
+  }
+  .faq-item[open] > summary::after {
+    background:
+      linear-gradient(var(--c-ink), var(--c-ink)) center / 0.7rem 2px no-repeat,
+      var(--c-accent);
+  }
+  summary:hover {
+    color: var(--c-link);
+  }
+  .faq-answer {
+    padding: 0 var(--space-m) var(--space-m);
+  }
+  .faq-answer :global(.prose) {
+    max-width: var(--measure);
+  }
+</style>

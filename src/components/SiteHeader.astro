@@ -11,7 +11,7 @@ const { current } = Astro.props;
 const site = await getSingle('site');
 const { headerButton } = await getSingle('enquiries');
 const hidden = await getHiddenPages();
-const navKeys = (['home', 'about', 'therapy', 'assessments', 'supervision', 'fees', 'contact'] as const).filter(
+const navKeys = (['home', 'about', 'therapy', 'assessments', 'supervision', 'fees', 'faq', 'contact'] as const).filter(
   (key) => !hidden.has(key),
 );
 const labels = await Promise.all(navKeys.map(async (key) => (await getSingle(key)).navLabel));

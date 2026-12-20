@@ -18,6 +18,7 @@ export const pagePaths: Record<PageKey, string> = {
   assessments: 'assessments/',
   supervision: 'supervision/',
   fees: 'fees/',
+  faq: 'faq/',
   contact: 'contact/',
   privacy: 'privacy/',
   accessibility: 'accessibility/',

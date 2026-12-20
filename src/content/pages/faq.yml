@@ -1,0 +1,91 @@
+show: true
+seo:
+  title: FAQs
+  description: Answers to common questions about getting started, sessions, fees, Medicare rebates, assessments and privacy at Perch Psychology.
+navLabel: FAQs
+heading: Frequently asked questions
+intro: Answers to the questions families ask us most often. If you can't find what you're looking for, please get in touch — we're happy to help.
+image: ''
+imageAlt: ''
+groups:
+  - heading: Getting started
+    questions:
+      - question: Do I need a referral?
+        answer: |-
+          No, you can book without one. A referral can reduce your costs, though — see **Costs, rebates and referrals** below.
+      - question: Who do you work with?
+        answer: |-
+          Children from age [4], teenagers and young adults, and the parents and carers who support them. If you're not sure whether we're the right fit, get in touch and we'll talk it through. If we're not the right fit, we'll do our best to point you to someone who is.
+      - question: How do I make an appointment?
+        answer: |-
+          Email us or leave a phone message. The [Contact page](/contact/) has a **Write to us** button that starts the email for you, with a few questions to answer.
+
+          We'll then arrange a short call to hear what's going on and check that we're the right fit, before booking a first appointment.
+      - question: Is there a waitlist?
+        answer: |-
+          Our current availability is shown on the [Contact page](/contact/). If there's a wait, we'll let you know roughly how long it is and suggest other options in the meantime.
+      - question: Should we wait and see, or get help now?
+        answer: |-
+          It's very common to wonder whether something is "just a phase". If a worry has lasted a few weeks, is getting in the way of life at home, at school or with friends, or your gut is telling you something isn't right, it's reasonable to reach out. A first conversation doesn't commit you to anything.
+
+  - heading: Sessions
+    questions:
+      - question: What happens at the first appointment?
+        answer: |-
+          For children and younger teens, the first appointment is usually with parents or carers only. It's a chance to talk through your concerns, your child's development and history, and what you'd like to be different.
+
+          For older teens and young adults, the first session is usually with the young person, and parents may join for part of it.
+      - question: Can I stay in the room with my child?
+        answer: |-
+          Often, yes — especially with younger children and in early sessions. Many sessions include some time with your child, some time together and some time with parents. We'll work out together what suits your child best.
+      - question: How long are sessions, and how many will we need?
+        answer: |-
+          Sessions are 50 minutes. Every family is different: some come for a handful of sessions, others for longer. We'll check in regularly about how things are going and whether to keep going, change direction or finish up.
+      - question: How do I explain seeing a psychologist to my child?
+        answer: |-
+          Keep it simple and honest. You might say something like: "We're going to see Winn. Winn's job is to help kids and families with big feelings and tricky things. You can talk, draw or play — whatever feels OK."
+
+          Try not to describe it as a doctor's appointment, or as a consequence for behaviour.
+      - question: Do you offer online sessions?
+        answer: |-
+          [Placeholder — describe how you work, for example: "Yes. Sessions are available by secure video, and in person at our clinic in [suburb]."]
+
+  - heading: Costs, rebates and referrals
+    questions:
+      - question: How much does it cost?
+        answer: |-
+          Our current fees are listed on the [Fees page](/fees/), along with any rebates you may be able to claim.
+      - question: Can I claim a Medicare rebate?
+        answer: |-
+          You may be able to. With a referral and mental health treatment plan from your GP, or a referral from a paediatrician or psychiatrist, you can claim a Medicare rebate for a set number of sessions each calendar year. Your GP can tell you whether this suits your situation.
+
+          Medicare rebates may also be available for some autism and neurodevelopmental assessments, with a referral from a paediatrician or psychiatrist. Ask us before you book.
+      - question: Can I use private health insurance?
+        answer: |-
+          If your extras cover includes psychology, you may be able to claim part of the fee. Check with your fund what's covered and how much you can claim. You can't claim Medicare and private health insurance for the same session.
+      - question: Do you see NDIS participants?
+        answer: |-
+          We can see NDIS participants whose plans are [self-managed or plan-managed]. Please get in touch to talk about your plan.
+      - question: What if I need to cancel?
+        answer: |-
+          Please let us know at least [48 hours] before your appointment. Our full cancellation policy is on the [Fees page](/fees/).
+
+  - heading: Assessments
+    questions:
+      - question: What's involved in an assessment?
+        answer: |-
+          Assessments usually include a conversation with parents or carers, questionnaires (sometimes for teachers too), one or more sessions with your child, and a feedback session to talk through the results and recommendations. You'll also receive a detailed written report.
+      - question: How long does an assessment take?
+        answer: |-
+          Most assessments take place over several appointments across a few weeks. We'll give you an outline of the steps, timing and cost before you start.
+
+  - heading: Privacy and safety
+    questions:
+      - question: Is what we talk about confidential?
+        answer: |-
+          Yes, with some important exceptions. What you share is kept private and only shared with your permission, except where the law requires it or there's a serious risk to someone's safety.
+
+          With children and teenagers, we'll talk with you both at the start about what will and won't be shared with parents. You can read more in our [privacy policy](/privacy/).
+      - question: What if we need help urgently?
+        answer: |-
+          Perch Psychology isn't a crisis service. If someone is in immediate danger, call **000**. For urgent support, the crisis and support lines at the bottom of every page are available, many of them 24/7.

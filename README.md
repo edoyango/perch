@@ -33,6 +33,7 @@ Tips:
 - **Hidden sections:** some sections are built but switched off: online sessions (Therapy), the Circle of Security group (Services), and "Hello!" and "Coming soon" (Contact). Turn them on with their show/hide switch.
 - **Supervision & groups page:** currently switched off. Turn on **Show this page on the website** (Pages → Supervision & groups) to bring back the page, its menu link and its home page card, and turn on the **Clinical supervision** fee (Pages → Fees). Nothing was deleted.
 - **Fees:** each fee has a **Show on the website** switch, so you can hide one without deleting it.
+- **FAQs page:** turn **Show this page on the website** (Pages → FAQs) off or on to hide or bring back the page and its menu link. Questions are grouped into topics; each topic gets a link at the top of the page.
 - **Photos:** upload through any image field. Large photos are resized and compressed automatically. Always fill in the photo description (alt text).
 - **Bold text in lists:** wrap words in `**double asterisks**`.
 - **Links to other pages** in rich text: use paths like `/contact/`. The site adds the right prefix automatically.
@@ -102,6 +103,7 @@ When the domain is bought:
 - [ ] Replace placeholder contact details, address and social links (Site settings). `0491 570 156` is a fictional number reserved by ACMA, and `hello@example.com` is a reserved example address.
 - [ ] Replace the practitioner's name, title, credentials, Ahpra registration number, biography and photo (About), and the home page introduction.
 - [ ] Replace the placeholder fees, rebates, NDIS wording and cancellation policy (Fees).
+- [ ] Check every FAQ answer matches how you work, and fill in the [bracketed] details (FAQs).
 - [ ] Set the real availability, check the "Getting started" steps match how you actually work, and check the "While you wait" options (New clients & enquiries).
 - [ ] Replace stock photos with your own where possible (see `CREDITS.md`).
 - [ ] Fill in or hide **Local services** in the footer.

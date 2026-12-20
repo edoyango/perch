@@ -66,6 +66,7 @@ components:
         - { value: assessments, label: Assessments }
         - { value: supervision, label: Supervision & groups }
         - { value: fees, label: Fees }
+        - { value: faq, label: FAQs }
         - { value: contact, label: Contact }
         - { value: privacy, label: Privacy policy }
         - { value: accessibility, label: Accessibility statement }
@@ -485,6 +486,37 @@ content:
               - { name: show, label: Show this section, type: boolean, default: true }
               - { name: heading, label: Heading, type: string, required: true }
               - { name: text, label: Text, component: richText }
+
+      - name: faq
+        label: FAQs
+        type: file
+        path: src/content/pages/faq.yml
+        fields:
+          - name: show
+            label: Show this page on the website
+            type: boolean
+            default: true
+            description: Turn off to hide this page and its menu link. Everything here is kept, so you can turn it back on at any time.
+          - { name: seo, component: seo }
+          - { name: navLabel, component: navLabel }
+          - { name: heading, component: pageHeading }
+          - { name: intro, component: pageIntro }
+          - { name: image, component: photo }
+          - { name: imageAlt, component: altText }
+          - name: groups
+            label: Topics
+            description: Each topic gets a heading and a link at the top of the page. Topics with no questions are hidden.
+            type: object
+            list: true
+            fields:
+              - { name: heading, label: Topic heading, type: string, required: true }
+              - name: questions
+                label: Questions
+                type: object
+                list: true
+                fields:
+                  - { name: question, label: Question, type: string, required: true }
+                  - { name: answer, label: Answer, component: richText }
 
       - name: contact
         label: Contact

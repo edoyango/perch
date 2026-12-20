@@ -17,14 +17,18 @@ export async function getSingle<K extends SingleKey>(key: K): Promise<Collection
   return entries[0]!.data;
 }
 
+/** Pages with a "Show this page on the website" switch in the CMS. */
+const switchablePages = ['supervision', 'faq'] as const;
+
 /**
- * Pages switched off in the CMS ("Show this page on the website"). They are left
- * out of the build, the menu, the sitemap and the home page's cards and buttons.
- * Only Supervision & groups has the switch at the moment.
+ * Pages switched off in the CMS. They are left out of the build, the menu, the
+ * sitemap and the home page's cards and buttons.
  */
 export async function getHiddenPages(): Promise<Set<PageKey>> {
   const hidden = new Set<PageKey>();
-  if (!(await getSingle('supervision')).show) hidden.add('supervision');
+  for (const key of switchablePages) {
+    if (!(await getSingle(key)).show) hidden.add(key);
+  }
   return hidden;
 }
 
