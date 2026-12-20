@@ -4,9 +4,15 @@ import ContactPrompt from '../components/ContactPrompt.astro';
 import Markdown from '../components/Markdown.astro';
 import PageIntro from '../components/PageIntro.astro';
 import { getSingle } from '../lib/content';
+import { formatDate } from '../lib/dates';
 
 const page = await getSingle('fees');
-const { fees, referrals } = page;
+const { fees, referrals, cancellation } = page;
+// Rebate columns appear only once at least one row has a value. An empty cell
+// shows a dash, read to screen readers as "None" (rebate) or "Not applicable" (cost).
+const showRebate = fees.items.some((item) => item.rebate);
+const showGap = fees.items.some((item) => item.gap);
+const rebatesAsAt = formatDate(fees.rebatesAsAt);
 ---
 
 <BaseLayout title={page.seo.title} description={page.seo.description} current="fees" shareImage={page.image}>
@@ -18,7 +24,7 @@ const { fees, referrals } = page;
         <h2 id="fees-heading">{fees.heading}</h2>
         <Markdown content={fees.intro} />
       </div>
-      <div class="table-wrap" tabindex="0" role="region" aria-label="Fee table (scrolls sideways on small screens)">
+      <div class="table-wrap" tabindex="0" role="region" aria-label="Fee table (scrolls sideways if it doesn't fit)">
         <table>
           <caption class="visually-hidden">{fees.heading}</caption>
           <thead>
@@ -26,6 +32,8 @@ const { fees, referrals } = page;
               <th scope="col">Service</th>
               <th scope="col">Length</th>
               <th scope="col" class="num">Fee</th>
+              {showRebate && <th scope="col" class="num">Medicare rebate</th>}
+              {showGap && <th scope="col" class="num">Your cost after rebate</th>}
             </tr>
           </thead>
           <tbody>
@@ -38,12 +46,50 @@ const { fees, referrals } = page;
                   </th>
                   <td>{item.duration}</td>
                   <td class="num">{item.price}</td>
+                  {showRebate && <td class="num">{item.rebate || <><span aria-hidden="true">—</span><span class="visually-hidden">None</span></>}</td>}
+                  {showGap && <td class="num">{item.gap || <><span aria-hidden="true">—</span><span class="visually-hidden">Not applicable</span></>}</td>}
                 </tr>
               ))
             }
           </tbody>
         </table>
       </div>
+      {/* Phones get the same fees as a stacked list; only one of the two is ever displayed. */}
+      <ul class="fee-list" role="list">
+        {
+          fees.items.map((item) => (
+            <li class="fee-item">
+              <p class="fee-service">{item.service}</p>
+              {item.note && <p class="note">{item.note}</p>}
+              <dl>
+                {item.duration && (
+                  <div>
+                    <dt>Length</dt>
+                    <dd>{item.duration}</dd>
+                  </div>
+                )}
+                <div>
+                  <dt>Fee</dt>
+                  <dd class="amount">{item.price}</dd>
+                </div>
+                {item.rebate && (
+                  <div>
+                    <dt>Medicare rebate</dt>
+                    <dd class="amount">{item.rebate}</dd>
+                  </div>
+                )}
+                {item.gap && (
+                  <div>
+                    <dt>Your cost after rebate</dt>
+                    <dd class="amount">{item.gap}</dd>
+                  </div>
+                )}
+              </dl>
+            </li>
+          ))
+        }
+      </ul>
+      {showRebate && rebatesAsAt && <p class="footnote as-at">Rebates shown as at {rebatesAsAt}.</p>}
       <Markdown content={fees.footnote} class="footnote" />
     </div>
   </section>
@@ -68,15 +114,69 @@ const { fees, referrals } = page;
     </div>
   </section>
 
+  {
+    cancellation.show && (
+      <section class="section" aria-labelledby="cancellation-heading">
+        <div class="container">
+          <h2 id="cancellation-heading">{cancellation.heading}</h2>
+          <Markdown content={cancellation.text} />
+        </div>
+      </section>
+    )
+  }
+
   <ContactPrompt />
 </BaseLayout>
 
 <style>
+  .fee-list {
+    display: grid;
+    gap: var(--space-s);
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .fee-item {
+    background: var(--c-card);
+    border-radius: var(--radius-m);
+    padding: var(--space-m);
+  }
+  .fee-service {
+    font-weight: 700;
+    margin: 0;
+  }
+  .fee-item dl {
+    margin: var(--space-xs) 0 0;
+  }
+  .fee-item dl > div {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--space-m);
+    padding-block: var(--space-2xs);
+    border-top: 1px solid color-mix(in srgb, var(--c-ink) 15%, transparent);
+  }
+  .fee-item dd {
+    margin: 0;
+    text-align: right;
+  }
+  .fee-item .amount {
+    font-weight: 700;
+  }
+  @media (max-width: 39.99rem) {
+    .table-wrap {
+      display: none;
+    }
+  }
+  @media (min-width: 40rem) {
+    .fee-list {
+      display: none;
+    }
+  }
   .table-wrap {
     overflow-x: auto;
     background: var(--c-card);
     border-radius: var(--radius-m);
-    max-width: 48rem;
+    max-width: 60rem;
   }
   table {
     width: 100%;
@@ -112,6 +212,14 @@ const { fees, referrals } = page;
     white-space: nowrap;
     font-weight: 700;
   }
+  /* Let long column headings wrap so the service and length columns keep their room. */
+  thead th.num {
+    white-space: normal;
+    min-width: 6.5rem;
+  }
+  tbody th {
+    min-width: 11rem;
+  }
   .note {
     display: block;
     font-weight: 400;
@@ -120,5 +228,11 @@ const { fees, referrals } = page;
   }
   .section :global(.footnote) {
     margin-top: var(--space-m);
+  }
+  .as-at {
+    color: var(--c-ink-muted);
+  }
+  .as-at + :global(.footnote) {
+    margin-top: var(--space-xs);
   }
 </style>

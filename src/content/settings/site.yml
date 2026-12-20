@@ -11,7 +11,7 @@ socials:
 contactPrompt:
   heading: Ready to talk?
   text: Send us an email to tell us a little about what's going on. We'll get back to you to talk through whether Perch is the right fit and what the next steps look like.
-  buttonLabel: Get in touch
+  buttonLabel: Make an enquiry
 analytics:
   goatcounterCode: ''
 allowIndexing: false

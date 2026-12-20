@@ -32,6 +32,18 @@ export const telHref = (display: string) => `tel:${display.replace(/[^\d+]/g, ''
 /** 'sms:' link from a display number such as '0477 13 11 14'. */
 export const smsHref = (display: string) => `sms:${display.replace(/[^\d+]/g, '')}`;
 
+/**
+ * 'mailto:' link that opens a new email with the subject and body filled in.
+ * Line breaks become CRLF, as RFC 6068 asks; spaces stay %20 (not '+').
+ */
+export function mailtoHref(email: string, subject = '', body = ''): string {
+  const params = [
+    subject && `subject=${encodeURIComponent(subject)}`,
+    body && `body=${encodeURIComponent(body.replace(/\r?\n/g, '\r\n'))}`,
+  ].filter(Boolean);
+  return `mailto:${email}${params.length ? `?${params.join('&')}` : ''}`;
+}
+
 /** Turn a heading into an id usable as an in-page anchor. */
 export const slugify = (value: string) =>
   value

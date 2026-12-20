@@ -3,6 +3,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import BirdMark from '../components/BirdMark.astro';
 import BranchDivider from '../components/BranchDivider.astro';
 import ContactPrompt from '../components/ContactPrompt.astro';
+import GettingStarted from '../components/GettingStarted.astro';
 import Markdown from '../components/Markdown.astro';
 import PhotoFrame from '../components/PhotoFrame.astro';
 import ValuesList from '../components/ValuesList.astro';
@@ -11,6 +12,7 @@ import { pageHref } from '../lib/urls';
 
 const home = await getSingle('home');
 const about = await getSingle('about');
+const { gettingStarted } = await getSingle('enquiries');
 const { hero, intro, services, practitioner, values } = home;
 ---
 
@@ -77,6 +79,8 @@ const { hero, intro, services, practitioner, values } = home;
       </ul>
     </div>
   </section>
+
+  {gettingStarted.showOnHome && <GettingStarted withCallToAction tone="surface-2" />}
 
   {
     practitioner.show && (

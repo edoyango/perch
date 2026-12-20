@@ -24,6 +24,9 @@ const text = () => z.preprocess((v) => blankToUndefined(v) ?? '', z.string());
 const list = <T extends z.ZodType>(item: T) => z.preprocess((v) => blankToUndefined(v) ?? [], z.array(item));
 const flag = (fallback: boolean) => z.preprocess((v) => blankToUndefined(v) ?? fallback, z.boolean());
 const optionalImage = (image: ImageFn) => z.preprocess(blankToUndefined, image().optional());
+/** A CMS date field: YAML may parse it as a Date, so normalise to 'YYYY-MM-DD' ('' when unset). */
+const isoDate = () => z.preprocess((v) => (v instanceof Date ? v.toISOString().slice(0, 10) : v), text());
+const titledText = z.object({ title: z.string(), text: text() });
 
 export const pageKeys = [
   'home',
@@ -109,7 +112,41 @@ const footer = defineCollection({
         intro: text(),
         services: list(crisisService),
       }),
-      lastChecked: z.preprocess((v) => (v instanceof Date ? v.toISOString().slice(0, 10) : v), text()),
+      lastChecked: isoDate(),
+    }),
+  }),
+});
+
+export const availabilityStatuses = ['open', 'waitlist', 'closed'] as const;
+const statusMessage = z.object({ heading: z.string(), text: text() });
+
+/** Everything about how new clients get in touch: header button, availability, steps, email template. */
+const enquiries = defineCollection({
+  loader: singleFile('settings', 'enquiries'),
+  schema: z.object({
+    headerButton: z.object({ show: flag(true), label: z.string() }),
+    availability: z.object({
+      show: flag(true),
+      status: z.enum(availabilityStatuses),
+      updated: isoDate(),
+      open: statusMessage,
+      waitlist: statusMessage,
+      closed: statusMessage,
+      whileYouWait: z.object({ heading: z.string(), intro: text(), items: list(titledText) }),
+    }),
+    gettingStarted: z.object({
+      showOnHome: flag(true),
+      showOnContact: flag(true),
+      heading: z.string(),
+      intro: text(),
+      steps: list(titledText),
+      note: text(),
+    }),
+    emailTemplate: z.object({
+      buttonLabel: z.string(),
+      subject: text(),
+      body: text(),
+      note: text(),
     }),
   }),
 });
@@ -156,7 +193,7 @@ const about = defineCollection({
         bio: text(),
       }),
       approaches: z.object({ heading: z.string(), intro: text(), items: list(z.string()), closing: text() }),
-      values: z.object({ heading: z.string(), items: list(z.object({ title: z.string(), text: text() })) }),
+      values: z.object({ heading: z.string(), items: list(titledText) }),
     }),
 });
 
@@ -169,7 +206,7 @@ const therapy = defineCollection({
         show: flag(false),
         heading: z.string(),
         intro: text(),
-        points: list(z.object({ title: z.string(), text: text() })),
+        points: list(titledText),
         closing: text(),
       }),
     }),
@@ -197,15 +234,26 @@ const fees = defineCollection({
       fees: z.object({
         heading: z.string(),
         intro: text(),
-        items: list(z.object({ service: z.string(), duration: text(), price: z.string(), note: text() })),
+        items: list(
+          z.object({
+            service: z.string(),
+            duration: text(),
+            price: z.string(),
+            rebate: text(),
+            gap: text(),
+            note: text(),
+          }),
+        ),
+        rebatesAsAt: isoDate(),
         footnote: text(),
       }),
       referrals: z.object({
         heading: z.string(),
         intro: text(),
-        options: list(z.object({ title: z.string(), text: text() })),
+        options: list(titledText),
         closing: text(),
       }),
+      cancellation: z.object({ show: flag(true), heading: z.string(), text: text() }),
     }),
 });
 
@@ -221,7 +269,7 @@ const contact = defineCollection({
       comingSoon: z.object({
         show: flag(false),
         heading: z.string(),
-        items: list(z.object({ title: z.string(), text: text() })),
+        items: list(titledText),
       }),
     }),
 });
@@ -250,13 +298,14 @@ const legal = defineCollection({
   schema: z.object({
     title: z.string(),
     description: text(),
-    lastUpdated: z.preprocess((v) => (v instanceof Date ? v.toISOString().slice(0, 10) : v), text()),
+    lastUpdated: isoDate(),
   }),
 });
 
 export const collections = {
   site,
   footer,
+  enquiries,
   home,
   about,
   therapy,

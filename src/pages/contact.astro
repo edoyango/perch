@@ -1,26 +1,37 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import AvailabilityNote from '../components/AvailabilityNote.astro';
+import GettingStarted from '../components/GettingStarted.astro';
 import Markdown from '../components/Markdown.astro';
 import PageIntro from '../components/PageIntro.astro';
 import { getSingle } from '../lib/content';
-import { telHref } from '../lib/urls';
+import { mailtoHref, telHref } from '../lib/urls';
 
 const site = await getSingle('site');
 const page = await getSingle('contact');
 const { email, phone, location, hello, comingSoon } = page;
+const { availability, gettingStarted, emailTemplate } = await getSingle('enquiries');
+const { whileYouWait } = availability;
+const showWhileYouWait = availability.show && availability.status !== 'open' && whileYouWait.items.length > 0;
+const writeHref = mailtoHref(site.contact.email, emailTemplate.subject, emailTemplate.body);
 ---
 
 <BaseLayout title={page.seo.title} description={page.seo.description} current="contact" shareImage={page.image}>
   <PageIntro heading={page.heading} intro={page.intro} image={page.image} imageAlt={page.imageAlt} />
 
-  <section class="section section--surface" aria-labelledby="contact-details-heading">
+  <section id="contact-details" class="section section--surface" aria-labelledby="contact-details-heading">
     <div class="container">
       <h2 id="contact-details-heading" class="visually-hidden">Contact details</h2>
+      <AvailabilityNote class="contact-availability" />
       <ul class="grid-cards contact-cards">
         <li class="card">
           <h3>{email.heading}</h3>
           <p class="detail"><a href={`mailto:${site.contact.email}`}>{site.contact.email}</a></p>
           <Markdown content={email.note} />
+          <p class="write">
+            <a class="btn" href={writeHref}>{emailTemplate.buttonLabel}</a>
+          </p>
+          <Markdown content={emailTemplate.note} class="hint" />
         </li>
         <li class="card">
           <h3>{phone.heading}</h3>
@@ -43,6 +54,29 @@ const { email, phone, location, hello, comingSoon } = page;
       </p>
     </div>
   </section>
+
+  {
+    showWhileYouWait && (
+      <section class="section" aria-labelledby="while-you-wait-heading">
+        <div class="container">
+          <div class="section-heading">
+            <h2 id="while-you-wait-heading">{whileYouWait.heading}</h2>
+            <Markdown content={whileYouWait.intro} />
+          </div>
+          <ul class="grid-cards">
+            {whileYouWait.items.map((item) => (
+              <li class="card">
+                <h3>{item.title}</h3>
+                <Markdown content={item.text} />
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+    )
+  }
+
+  {gettingStarted.showOnContact && <GettingStarted tone="surface-2" />}
 
   {
     hello.show && (
@@ -81,6 +115,16 @@ const { email, phone, location, hello, comingSoon } = page;
     font-size: var(--step-1);
     font-weight: 700;
     overflow-wrap: anywhere;
+  }
+  :global(.contact-availability) {
+    margin-bottom: var(--space-l);
+  }
+  .write {
+    margin: var(--space-m) 0 var(--space-xs);
+  }
+  .card :global(.hint) {
+    font-size: var(--step--1);
+    color: var(--c-ink-muted);
   }
   .urgent {
     margin: var(--space-l) 0 0;

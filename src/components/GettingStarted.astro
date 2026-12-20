@@ -1,0 +1,108 @@
+---
+/**
+ * "Getting started" steps, from "New clients & enquiries" settings.
+ * On the home page it also shows availability and the enquiry button.
+ */
+import { getSingle } from '../lib/content';
+import { pageHref } from '../lib/urls';
+import AvailabilityNote from './AvailabilityNote.astro';
+import Markdown from './Markdown.astro';
+
+interface Props {
+  /** Show availability and an enquiry button under the steps (home page). */
+  withCallToAction?: boolean;
+  tone?: 'plain' | 'surface' | 'surface-2';
+}
+const { withCallToAction = false, tone = 'plain' } = Astro.props;
+
+const { gettingStarted, headerButton } = await getSingle('enquiries');
+const { heading, intro, steps, note } = gettingStarted;
+---
+
+<section
+  class:list={['section', 'getting-started', { 'section--surface': tone === 'surface', 'section--surface-2': tone === 'surface-2' }]}
+  aria-labelledby="getting-started-heading"
+>
+  <div class="container">
+    <div class="section-heading">
+      <h2 id="getting-started-heading">{heading}</h2>
+      <Markdown content={intro} />
+    </div>
+    <ol class="steps" role="list">
+      {
+        steps.map((step, i) => (
+          <li class="step">
+            <span class="step-number" aria-hidden="true">
+              {i + 1}
+            </span>
+            <h3>{step.title}</h3>
+            <Markdown content={step.text} />
+          </li>
+        ))
+      }
+    </ol>
+    <Markdown content={note} class="steps-note" />
+    {
+      withCallToAction && (
+        <div class="steps-cta">
+          <AvailabilityNote />
+          <a class="btn" href={pageHref('contact')}>
+            {headerButton.label}
+          </a>
+        </div>
+      )
+    }
+  </div>
+</section>
+
+<style>
+  .steps {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+    gap: var(--space-l) var(--space-m);
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .step {
+    position: relative;
+    background: var(--c-card);
+    border-radius: var(--radius-m);
+    padding: var(--space-l) var(--space-m) var(--space-m);
+  }
+  .step h3 {
+    margin-bottom: var(--space-xs);
+  }
+  .step :global(.prose) {
+    margin-bottom: 0;
+  }
+  /* Leaf-shaped number badge, echoing the leaf bullets used elsewhere. */
+  .step-number {
+    position: absolute;
+    top: calc(-1 * var(--space-m));
+    left: var(--space-m);
+    display: grid;
+    place-items: center;
+    width: 2.6rem;
+    height: 2.6rem;
+    font-weight: 700;
+    font-size: var(--step-1);
+    color: var(--c-ink);
+    background: var(--c-accent);
+    border: 2px solid var(--c-ink);
+    border-radius: 0 50% 0 50%;
+  }
+  .getting-started :global(.steps-note) {
+    margin-top: var(--space-l);
+  }
+  .steps-cta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-m) var(--space-l);
+    margin-top: var(--space-l);
+  }
+  .steps-cta :global(.availability) {
+    flex: 1 1 22rem;
+  }
+</style>

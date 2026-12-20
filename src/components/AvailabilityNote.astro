@@ -1,0 +1,71 @@
+---
+/**
+ * Whether new clients can book, from "New clients & enquiries" settings.
+ * The heading carries the status in words; the coloured marker is decoration only.
+ */
+import { getSingle } from '../lib/content';
+import { formatDate } from '../lib/dates';
+import Markdown from './Markdown.astro';
+
+interface Props {
+  class?: string;
+}
+const { class: className } = Astro.props;
+
+const { availability } = await getSingle('enquiries');
+const message = availability[availability.status];
+const updated = formatDate(availability.updated);
+---
+
+{
+  availability.show && (
+    <div class:list={['availability', `availability--${availability.status}`, className]}>
+      <h3 class="availability-heading">
+        <span class="marker" aria-hidden="true" />
+        {message.heading}
+      </h3>
+      <Markdown content={message.text} />
+      {updated && <p class="updated">Updated {updated}</p>}
+    </div>
+  )
+}
+
+<style>
+  .availability {
+    background: var(--c-card);
+    border-radius: var(--radius-m);
+    border-left: 8px solid var(--status-colour);
+    padding: var(--space-m);
+    max-width: var(--measure);
+    --status-colour: var(--c-link);
+  }
+  .availability--waitlist {
+    --status-colour: var(--c-accent);
+  }
+  .availability--closed {
+    --status-colour: var(--c-ink-muted);
+  }
+  .availability-heading {
+    display: flex;
+    align-items: center;
+    gap: var(--space-xs);
+    font-size: var(--step-1);
+    margin-bottom: var(--space-xs);
+  }
+  .marker {
+    flex: none;
+    width: 0.8em;
+    height: 0.8em;
+    border-radius: 50%;
+    background: var(--status-colour);
+    border: 2px solid var(--c-ink);
+  }
+  .availability :global(.prose) {
+    margin-bottom: 0;
+  }
+  .updated {
+    margin: var(--space-xs) 0 0;
+    font-size: var(--step--1);
+    color: var(--c-ink-muted);
+  }
+</style>

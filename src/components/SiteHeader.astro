@@ -9,9 +9,12 @@ interface Props {
 const { current } = Astro.props;
 
 const site = await getSingle('site');
+const { headerButton } = await getSingle('enquiries');
 const navKeys = ['home', 'about', 'therapy', 'assessments', 'supervision', 'fees', 'contact'] as const;
 const labels = await Promise.all(navKeys.map(async (key) => (await getSingle(key)).navLabel));
 const nav = navKeys.map((key, i) => ({ key, label: labels[i]!, href: pageHref(key) }));
+// On the Contact page the button jumps to the contact details instead of reloading the page.
+const ctaHref = current === 'contact' ? '#contact-details' : pageHref('contact');
 ---
 
 <header class="site-header">
@@ -20,10 +23,13 @@ const nav = navKeys.map((key, i) => ({ key, label: labels[i]!, href: pageHref(ke
       <BirdMark size={60} />
       <span>{site.siteName}</span>
     </a>
-    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
-      <span class="menu-icon" aria-hidden="true"></span>
-      Menu
-    </button>
+    <div class="header-actions">
+      {headerButton.show && <a class="btn header-cta" href={ctaHref}>{headerButton.label}</a>}
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+        <span class="menu-icon" aria-hidden="true"></span>
+        Menu
+      </button>
+    </div>
     <nav id="site-nav" class="site-nav" aria-label="Main">
       <ul>
         {
@@ -62,12 +68,35 @@ const nav = navKeys.map((key, i) => ({ key, label: labels[i]!, href: pageHref(ke
   .site-header {
     padding-block: var(--space-m);
   }
+  /*
+   * Desktop: logo and enquiry button on one row, the menu on a row below.
+   * Narrower: logo, button and Menu toggle share a row while they fit; on phones
+   * the button and toggle drop to a second row. Visual order always matches the
+   * tab order: logo, button, Menu, links.
+   */
   .header-inner {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
     gap: var(--space-s) var(--space-m);
+  }
+  .header-actions {
+    display: flex;
+    align-items: center;
+    gap: var(--space-s);
+  }
+  .header-cta {
+    padding: 0.6em 1.25em;
+  }
+  @media (max-width: 34rem) {
+    .header-actions {
+      flex-basis: 100%;
+    }
+    .header-cta {
+      flex: 1;
+      text-align: center;
+    }
   }
   .brand {
     display: inline-flex;
@@ -90,13 +119,17 @@ const nav = navKeys.map((key, i) => ({ key, label: labels[i]!, href: pageHref(ke
       width: 46px;
     }
   }
+  .site-nav {
+    flex-basis: 100%;
+  }
   .site-nav ul {
     display: flex;
     flex-wrap: wrap;
-    gap: var(--space-2xs) var(--space-m);
+    gap: var(--space-2xs) var(--space-l);
     list-style: none;
     margin: 0;
-    padding: 0;
+    padding: var(--space-xs) 0 0;
+    border-top: 2px solid var(--c-accent);
   }
   .site-nav a {
     display: inline-block;
@@ -153,9 +186,6 @@ const nav = navKeys.map((key, i) => ({ key, label: labels[i]!, href: pageHref(ke
     }
     .menu-icon::after {
       top: 0.35em;
-    }
-    .site-nav {
-      flex-basis: 100%;
     }
     :global(html.js) .site-nav:not(.is-open) {
       display: none;

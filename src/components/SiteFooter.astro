@@ -1,5 +1,6 @@
 ---
 import { getSingle } from '../lib/content';
+import { formatDate } from '../lib/dates';
 import { pageHref, smsHref, telHref } from '../lib/urls';
 import BirdMark from './BirdMark.astro';
 import Markdown from './Markdown.astro';
@@ -15,9 +16,7 @@ const groups = [
 ] as { heading: string; intro?: string; services: typeof localServices }[];
 
 const year = new Date().getFullYear();
-const checked = crisis.lastChecked
-  ? new Date(`${crisis.lastChecked}T00:00:00`).toLocaleDateString('en-AU', { day: 'numeric', month: 'long', year: 'numeric' })
-  : '';
+const checked = formatDate(crisis.lastChecked);
 ---
 
 <footer class="site-footer">

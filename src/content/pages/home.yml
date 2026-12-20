@@ -9,7 +9,7 @@ hero:
   image: ../../assets/images/home-hero.jpg
   imageAlt: A parent and young child reading a picture book together.
   primaryCta:
-    label: Get in touch
+    label: Make an enquiry
     page: contact
   secondaryCta:
     label: Explore our services

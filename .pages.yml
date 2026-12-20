@@ -157,6 +157,90 @@ content:
         default: false
         description: Keep this off until the custom domain is connected and the placeholder content has been replaced.
 
+  - name: enquiries
+    label: New clients & enquiries
+    type: file
+    path: src/content/settings/enquiries.yml
+    fields:
+      - name: headerButton
+        label: Header button
+        description: The button at the top of every page. It links to the Contact page.
+        type: object
+        fields:
+          - { name: show, label: Show the button, type: boolean, default: true }
+          - name: label
+            label: Button text
+            type: string
+            required: true
+            description: Keep it to two or three words. Also used for the button under "Getting started" on the home page; use the same words for the home page's main button and the "Ready to talk?" band.
+      - name: availability
+        label: Availability for new clients
+        description: Shown on the Contact page, and on the home page under "Getting started".
+        type: object
+        fields:
+          - { name: show, label: Show availability, type: boolean, default: true }
+          - name: status
+            label: Current status
+            type: select
+            required: true
+            description: Pick one. The matching message below is shown. "While you wait" appears on the Contact page for a waitlist or when you're not taking new clients.
+            options:
+              values:
+                - { value: open, label: Taking new clients }
+                - { value: waitlist, label: Waitlist }
+                - { value: closed, label: Not taking new clients }
+          - name: updated
+            label: Last updated
+            type: date
+            description: Shown as "Updated …". Change it whenever you check or change the status. Leave empty to hide.
+          - name: open
+            label: Message when taking new clients
+            type: object
+            fields:
+              - { name: heading, label: Heading, type: string, required: true }
+              - { name: text, label: Text, component: richText }
+          - name: waitlist
+            label: Message when there's a waitlist
+            type: object
+            fields:
+              - { name: heading, label: Heading, type: string, required: true }
+              - { name: text, label: Text, component: richText }
+          - name: closed
+            label: Message when not taking new clients
+            type: object
+            fields:
+              - { name: heading, label: Heading, type: string, required: true }
+              - { name: text, label: Text, component: richText }
+          - name: whileYouWait
+            label: '"While you wait" section'
+            type: object
+            fields:
+              - { name: heading, label: Heading, type: string, required: true }
+              - { name: intro, label: Introduction, component: richText }
+              - { name: items, label: Options, component: titledText }
+      - name: gettingStarted
+        label: '"Getting started" steps'
+        type: object
+        fields:
+          - { name: showOnHome, label: Show on the home page, type: boolean, default: true }
+          - { name: showOnContact, label: Show on the Contact page, type: boolean, default: true }
+          - { name: heading, label: Heading, type: string, required: true }
+          - { name: intro, label: Introduction, component: richText }
+          - { name: steps, label: Steps, component: titledText, description: Numbered automatically in this order. }
+          - { name: note, label: Text under the steps, component: richText }
+      - name: emailTemplate
+        label: '"Write to us" email'
+        description: The button on the Contact page that opens a new email with these words filled in.
+        type: object
+        fields:
+          - { name: buttonLabel, label: Button text, type: string, required: true }
+          - { name: subject, label: Email subject, type: string }
+          - name: body
+            label: Email text
+            type: text
+            description: Plain text only. Number the questions and put a short example in brackets under each, so people know what to write. Keep the whole thing brief — very long emails may not open in some email apps.
+          - { name: note, label: Text under the button, component: richText }
+
   - name: footer
     label: Footer (acknowledgement & crisis lines)
     type: file
@@ -366,7 +450,19 @@ content:
                   - { name: service, label: Service, type: string, required: true }
                   - { name: duration, label: Length, type: string }
                   - { name: price, label: Fee, type: string, required: true, description: 'e.g. $250' }
-                  - { name: note, label: Note, type: string }
+                  - name: rebate
+                    label: Medicare rebate
+                    type: string
+                    description: e.g. $100. Leave empty if no rebate applies. The column only appears once a row has a rebate.
+                  - name: gap
+                    label: Cost after rebate
+                    type: string
+                    description: e.g. $150. Leave empty where there's no rebate.
+                  - { name: note, label: Note, type: string, description: Small text under the service name. }
+              - name: rebatesAsAt
+                label: Rebates correct as at
+                type: date
+                description: Shown under the table as "Rebates shown as at …". Rebates change from time to time, so update this when you check them.
               - { name: footnote, label: Text under the list, component: richText }
           - name: referrals
             label: Referrals & rebates
@@ -376,6 +472,13 @@ content:
               - { name: intro, label: Introduction, component: richText }
               - { name: options, label: Options, component: titledText }
               - { name: closing, label: Closing text, component: richText }
+          - name: cancellation
+            label: Cancellation policy
+            type: object
+            fields:
+              - { name: show, label: Show this section, type: boolean, default: true }
+              - { name: heading, label: Heading, type: string, required: true }
+              - { name: text, label: Text, component: richText }
 
       - name: contact
         label: Contact

@@ -1,0 +1,63 @@
+headerButton:
+  show: true
+  label: Make an enquiry
+availability:
+  show: true
+  status: open
+  updated: 2026-12-21
+  open:
+    heading: Taking new clients
+    text: We currently have space for new clients. Get in touch and we'll arrange a time to chat.
+  waitlist:
+    heading: Waitlist for new clients
+    text: Our waitlist is currently about [X] weeks. You're welcome to get in touch to join it, and we'll contact you as soon as a place opens up.
+  closed:
+    heading: Not taking new clients right now
+    text: We're not able to take on new clients at the moment. Please check back soon, or see the options below for support in the meantime.
+  whileYouWait:
+    heading: While you wait
+    intro: If you'd like some support sooner, these options may help. If you need help urgently, use the crisis and support lines at the bottom of this page.
+    items:
+      - title: A parent consultation
+        text: A one-off session for parents and carers to talk through what's going on and leave with a few ideas to try at home. Ask about it when you get in touch.
+      - title: Your GP
+        text: Your GP can talk through how things are going, check whether a referral and mental health treatment plan would suit you, and suggest other local services.
+      - title: headspace
+        text: Young people aged 12 to 25 can get free or low-cost support from [headspace](https://headspace.org.au/), at centres across Australia and online.
+      - title: Other services near you
+        text: The healthdirect [service finder](https://www.healthdirect.gov.au/australian-health-services) lists psychologists and other health services in your area.
+gettingStarted:
+  showOnHome: true
+  showOnContact: true
+  heading: Getting started
+  intro: Reaching out is often the hardest part. Here's what happens next.
+  steps:
+    - title: Get in touch
+      text: Send us an email or leave a phone message. A few lines about who the support is for and what's going on is plenty.
+    - title: A short chat
+      text: We'll call you for a brief chat to hear what's happening and check that Perch is the right fit.
+    - title: A first session with parents
+      text: For children and younger teens, we usually meet parents or carers first, so we can understand the bigger picture.
+    - title: A plan together
+      text: Together we'll agree on goals and next steps — whether that's therapy, an assessment or support for the grown-ups.
+  note: You don't need a referral to book. A referral from your GP, paediatrician or psychiatrist may reduce your costs — see [fees & referrals](/fees/).
+emailTemplate:
+  buttonLabel: Write to us
+  subject: New enquiry
+  body: |-
+    Hi,
+
+    1. Which service(s) are you interested in?
+    (For example: therapy, an assessment, or group therapy such as family or parenting support.)
+
+
+    2. What would you like support with? A few sentences is plenty.
+    (For example: "My 9-year-old son has been worried about school this term and mornings have become really hard. We'd like help understanding what's going on and how to support him.")
+
+
+    3. Your availability
+    (For example: weekday afternoons after 3:30pm, or Tuesday mornings. If you'd like us to call you, add a phone number and good times to ring.)
+
+
+    Thanks,
+  note: This opens your email app with three short questions and an example for each. If nothing happens, copy the address above into a new email.

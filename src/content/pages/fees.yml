@@ -8,37 +8,52 @@ image: ''
 imageAlt: ''
 fees:
   heading: Fees
-  intro: Placeholder fees — replace with current fees before launch.
+  intro: Placeholder fees — replace with current fees before launch. Fill in a rebate wherever one can be claimed, and leave it empty where it can't.
   items:
     - service: Therapy session
       duration: 50 minutes
       price: $[amount]
-      note: ''
+      rebate: $[rebate]
+      gap: $[amount]
+      note: With a Medicare referral and mental health treatment plan
     - service: Parent consultation
       duration: 50 minutes
       price: $[amount]
+      rebate: ''
+      gap: ''
       note: ''
     - service: Autism assessment
       duration: Full assessment and report
       price: $[amount]
+      rebate: ''
+      gap: ''
       note: ''
     - service: ADHD assessment
       duration: Full assessment and report
       price: $[amount]
+      rebate: ''
+      gap: ''
       note: ''
     - service: Cognitive assessment
       duration: Full assessment and report
       price: $[amount]
+      rebate: ''
+      gap: ''
       note: ''
     - service: Educational assessment
       duration: Full assessment and report
       price: $[amount]
+      rebate: ''
+      gap: ''
       note: ''
     - service: Clinical supervision (individual)
       duration: 60 minutes
       price: $[amount]
+      rebate: ''
+      gap: ''
       note: ''
-  footnote: For a detailed fee and rebate schedule, please email us.
+  rebatesAsAt: ''
+  footnote: Rebates are a guide only. What you can claim depends on your referral and eligibility — we're happy to talk it through before your first appointment.
 referrals:
   heading: Referrals & rebates
   intro: 'If you would like to reduce your out-of-pocket costs, you may be able to use one of these:'
@@ -48,5 +63,15 @@ referrals:
     - title: Private health insurance
       text: Check with your fund whether psychology is included in your extras cover and how much you can claim.
     - title: National Disability Insurance Scheme (NDIS)
-      text: Please get in touch to talk about your plan and how it is managed.
+      text: We can see NDIS participants whose plans are [self-managed or plan-managed]. Please get in touch to talk about your plan.
   closing: ''
+cancellation:
+  show: true
+  heading: Cancellations
+  text: |-
+    We understand that plans change, especially with children. If you need to cancel or move an appointment, please let us know at least [48 hours] beforehand.
+
+    - **[48 hours] or more notice:** no charge.
+    - **Less than [48 hours] notice, or a missed appointment:** a fee of $[amount] applies. Medicare rebates can't be claimed for missed appointments.
+
+    For example, for a 10am Thursday appointment, let us know by 10am Tuesday.

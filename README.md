@@ -22,6 +22,7 @@ What's where in the CMS sidebar:
 | Section | What it controls |
 | --- | --- |
 | **Site settings** | Practice name, tagline, email, phone, address, social links, the "Ready to talk?" band, analytics, search-engine switch |
+| **New clients & enquiries** | The header button, whether you're taking new clients (with "While you wait" options for a waitlist), the "Getting started" steps on Home and Contact, and the pre-filled "Write to us" email |
 | **Footer** | Acknowledgement of Country, inclusion statement, crisis and support services, local services |
 | **Pages → Home / About / …** | The text and photos on each page, and show/hide switches for optional sections |
 | **Services** | Every therapy service, assessment, supervision offering and group program. Each has a **Shown on** page, an **Order**, and a **Show on the website** switch |
@@ -35,6 +36,9 @@ Tips:
 - **Links to other pages** in rich text: use paths like `/contact/`. The site adds the right prefix automatically.
 - **Crisis services:** whenever you check numbers and hours against each service's website, update **Details last checked** in the Footer section.
 - **Policy pages** can be edited but not renamed or deleted in the CMS, because the footer links to them by name.
+- **Availability:** when it changes, pick the new **Current status** and update **Last updated** in New clients & enquiries. Each status has its own message, so you only write them once.
+- **Fees and rebates:** the rebate and "cost after rebate" columns only appear once at least one fee has a rebate. Update **Rebates correct as at** whenever you check the amounts.
+- **Button wording:** the header button, the home page's main button and the "Ready to talk?" band all say "Make an enquiry". If you change one, change the others to match.
 
 ### Giving a client edit access
 
@@ -95,7 +99,8 @@ When the domain is bought:
 
 - [ ] Replace placeholder contact details, address and social links (Site settings). `0491 570 156` is a fictional number reserved by ACMA, and `hello@example.com` is a reserved example address.
 - [ ] Replace the practitioner's name, title, credentials, Ahpra registration number, biography and photo (About), and the home page introduction.
-- [ ] Replace the placeholder fees (Fees).
+- [ ] Replace the placeholder fees, rebates, NDIS wording and cancellation policy (Fees).
+- [ ] Set the real availability, check the "Getting started" steps match how you actually work, and check the "While you wait" options (New clients & enquiries).
 - [ ] Replace stock photos with your own where possible (see `CREDITS.md`).
 - [ ] Fill in or hide **Local services** in the footer.
 - [ ] Have the privacy policy and complaints page reviewed against your actual practices.
