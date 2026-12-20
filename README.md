@@ -34,6 +34,14 @@ Tips:
 - **Bold text in lists:** wrap words in `**double asterisks**`.
 - **Links to other pages** in rich text: use paths like `/contact/`. The site adds the right prefix automatically.
 - **Crisis services:** whenever you check numbers and hours against each service's website, update **Details last checked** in the Footer section.
+- **Policy pages** can be edited but not renamed or deleted in the CMS, because the footer links to them by name.
+
+### Giving a client edit access
+
+Invite the client as a Pages CMS **collaborator**: open the project, go to **Collaborators**, then **Invite collaborator**, and enter their email address. They sign in with that email. They don't need a GitHub account and get no access to GitHub itself, only to the content that `.pages.yml` exposes. Remove them from the same screen. See the [collaborators guide](https://pagescms.org/docs/guides/collaborators/).
+
+- When installing the Pages CMS GitHub App, choose **Only select repositories** and pick just this one.
+- Leave the commit author at its default (the Pages CMS app). The `commit.identity: user` option would publish editors' email addresses in this public repository's history.
 
 ## Working on the code
 

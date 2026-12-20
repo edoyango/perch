@@ -469,6 +469,11 @@ content:
     type: collection
     path: src/content/legal
     filename: '{primary}.md'
+    # The footer links to privacy, accessibility and complaints by filename,
+    # so those pages can be edited but not renamed or deleted from the CMS.
+    operations:
+      rename: false
+      delete: false
     view:
       fields: [title, lastUpdated]
       primary: title
