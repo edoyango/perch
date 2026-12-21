@@ -42,21 +42,16 @@ services:
     - title: Assessments
       text: >-
         Autism, ADHD, cognitive and educational assessments with a detailed
-        written report.
+        written report. Please note we do not provide legal reports or evidence
+        for civil or criminal proceedings.
       page: assessments
       linkLabel: About assessments
-    - title: Supervision & groups
-      text: >-
-        Clinical supervision for psychologists, and small-group programs for
-        parents.
-      page: supervision
-      linkLabel: About supervision & groups
 practitioner:
   show: true
   heading: Hello, I'm Winn
   text: >-
-    Placeholder introduction — a sentence or two about who you are, who you work
-    with and what you hope families take away from working together.
+    I'm an educational and developmental psychologist. I also enjoy walks,
+    reading and hanging out with my chickens!
   linkLabel: More about me
 values:
   show: true
