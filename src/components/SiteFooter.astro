@@ -1,8 +1,7 @@
 ---
 import { getSingle } from '../lib/content';
 import { formatDate } from '../lib/dates';
-import { pageHref, smsHref, telHref } from '../lib/urls';
-import BirdMark from './BirdMark.astro';
+import { href, pageHref, smsHref, telHref } from '../lib/urls';
 import Markdown from './Markdown.astro';
 
 const site = await getSingle('site');
@@ -15,21 +14,18 @@ const groups = [
   ...(localServices.length ? [{ heading: crisis.local.heading, intro: crisis.local.intro, services: localServices }] : []),
 ] as { heading: string; intro?: string; services: typeof localServices }[];
 
+// Shown at the same height; widths follow each flag's official proportions.
+const flags = [
+  { file: 'aboriginal.svg', alt: 'Australian Aboriginal flag', width: 47 },
+  { file: 'progress-pride.svg', alt: 'Intersex-inclusive Progress Pride flag', width: 44 },
+];
+
 const year = new Date().getFullYear();
 const checked = formatDate(crisis.lastChecked);
 ---
 
 <footer class="site-footer">
   <div class="container">
-    <section class="acknowledgement" aria-labelledby="acknowledgement-heading">
-      <BirdMark size={72} class="footer-bird" />
-      <div>
-        <h2 id="acknowledgement-heading">{footer.acknowledgement.heading}</h2>
-        <Markdown content={footer.acknowledgement.text} />
-        {footer.inclusion && <Markdown content={footer.inclusion} class="inclusion" />}
-      </div>
-    </section>
-
     <section class="crisis" aria-labelledby="crisis-heading">
       <h2 id="crisis-heading">{crisis.heading}</h2>
       <Markdown content={crisis.intro} class="crisis-intro" />
@@ -72,6 +68,23 @@ const checked = formatDate(crisis.lastChecked);
       {checked && <p class="checked">Service details last checked {checked}.</p>}
     </section>
 
+    <section class="acknowledgement" aria-labelledby="acknowledgement-heading">
+      <h2 id="acknowledgement-heading">{footer.acknowledgement.heading}</h2>
+      <div class="acknowledgement-text">
+        <Markdown content={footer.acknowledgement.text} />
+        {footer.inclusion && <Markdown content={footer.inclusion} />}
+      </div>
+      <ul class="flags">
+        {
+          flags.map((flag) => (
+            <li>
+              <img src={href(`flags/${flag.file}`)} alt={flag.alt} width={flag.width} height="28" />
+            </li>
+          ))
+        }
+      </ul>
+    </section>
+
     <div class="footer-base">
       <p class="footer-name">© {year} {site.siteName}</p>
       <ul class="footer-links">
@@ -109,26 +122,34 @@ const checked = formatDate(crisis.lastChecked);
     margin-bottom: var(--space-s);
   }
   .acknowledgement {
+    margin-top: var(--space-xl);
+    padding-top: var(--space-l);
+    border-top: 1px solid color-mix(in srgb, var(--c-footer-ink) 30%, transparent);
+    font-size: var(--step--1);
+  }
+  .site-footer .acknowledgement h2 {
+    font-size: var(--step-0);
+    margin-bottom: var(--space-xs);
+  }
+  .acknowledgement-text {
     display: grid;
-    gap: var(--space-m);
-    padding-bottom: var(--space-xl);
+    gap: var(--space-s) var(--space-xl);
   }
   @media (min-width: 48rem) {
-    .acknowledgement {
-      grid-template-columns: auto 1fr;
-      gap: var(--space-l);
+    .acknowledgement-text {
+      grid-template-columns: 1.4fr 1fr;
     }
   }
-  .acknowledgement :global(.footer-bird) {
-    color: var(--c-footer-ink);
-    --leaf-fill: var(--c-footer-link);
+  .flags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-s);
+    list-style: none;
+    margin: var(--space-m) 0 0;
+    padding: 0;
   }
-  .acknowledgement :global(.inclusion) {
-    margin-top: var(--space-m);
-  }
-  .crisis {
-    border-top: 1px solid color-mix(in srgb, var(--c-footer-ink) 30%, transparent);
-    padding-top: var(--space-xl);
+  .flags img {
+    display: block;
   }
   .crisis :global(.crisis-intro) {
     margin-bottom: var(--space-m);
@@ -200,7 +221,7 @@ const checked = formatDate(crisis.lastChecked);
     flex-wrap: wrap;
     justify-content: space-between;
     gap: var(--space-s) var(--space-l);
-    margin-top: var(--space-xl);
+    margin-top: var(--space-l);
     padding-top: var(--space-m);
     border-top: 1px solid color-mix(in srgb, var(--c-footer-ink) 30%, transparent);
     font-size: var(--step--1);

@@ -23,7 +23,7 @@ const ctaHref = current === 'contact' ? '#contact-details' : pageHref('contact')
 <header class="site-header">
   <div class="container header-inner">
     <a class="brand" href={pageHref('home')}>
-      <BirdMark size={60} />
+      <BirdMark size={72} />
       <span>{site.siteName}</span>
     </a>
     <div class="header-actions">
@@ -109,9 +109,6 @@ const ctaHref = current === 'contact' ? '#contact-details' : pageHref('contact')
     font-weight: 700;
     color: var(--c-ink);
     text-decoration: none;
-    --bird-fill: var(--c-accent);
-    --wing-fill: var(--c-accent-2);
-    --leaf-fill: var(--c-accent-2);
   }
   @media (max-width: 26rem) {
     .brand {
@@ -119,7 +116,8 @@ const ctaHref = current === 'contact' ? '#contact-details' : pageHref('contact')
       gap: var(--space-2xs);
     }
     .brand :global(svg) {
-      width: 46px;
+      width: 54px;
+      height: auto;
     }
   }
   .site-nav {

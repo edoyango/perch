@@ -12,6 +12,11 @@ All of them are placeholders. Replace them with your own photos (for example, a 
 - `contact.jpg` — “House Home” by Olu Eletu, https://stocksnap.io/photo/house-home-36UBBAQB99 (CC0)
 - `family-play.jpg` — “Family Playing” by Direct Media, https://stocksnap.io/photo/family-playing-CKT87YHJH0 (CC0)
 
-The bird-and-branch logo, divider and leaf graphics (`src/components/BirdMark.astro`, `src/components/BranchDivider.astro`, `public/favicon.svg`) were drawn for this site.
+The logo (`src/components/BirdMark.astro`, `public/favicon.svg`) is a clean vector redraw of the practice's own sketch. The branch divider (`src/components/BranchDivider.astro`) was drawn for this site.
+
+The flags in the footer (`public/flags/`):
+
+- `aboriginal.svg` — Australian Aboriginal flag, designed by Harold Thomas; [vector file](https://commons.wikimedia.org/wiki/File:Australian_Aboriginal_Flag.svg) from Wikimedia Commons (public domain)
+- `progress-pride.svg` — intersex-inclusive Progress Pride flag; [vector file](https://commons.wikimedia.org/wiki/File:Intersex-inclusive_pride_flag.svg) by Nikki, Wikimedia Commons (CC0)
 
 The typeface is [Atkinson Hyperlegible Next](https://www.brailleinstitute.org/freefont/) by the Braille Institute, used under the SIL Open Font License via Fontsource.
