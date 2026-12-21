@@ -66,6 +66,20 @@ crisis:
           sms: ""
           hours: 24/7
           url: https://www.health.vic.gov.au/maternal-child-health
+        - name: Carer Gateway
+          description: >-
+            An Australian Government program providing free services and support
+            for carers.
+          phone: 1800 422 737
+          hours: 8am - 5pm, Monday to Friday
+          url: https://www.carergateway.gov.au/
+        - name: The Orange Door
+          description: >-
+            A free service with several locations across Victoria for people who
+            are experiencing or using family violence or who need support with
+            the care and wellbeing of children and young people.
+          hours: 9am to 5pm, Monday to Friday
+          url: https://www.orangedoor.vic.gov.au/contact-us
     - heading: LGBTIQA+ support
       services:
         - name: QLife
