@@ -31,6 +31,9 @@
   --measure: 65ch;
   --page-max: 72rem;
 
+  /* Leaves: the green from the logo, used for every leaf graphic. */
+  --c-leaf: #c6e983;
+
   /* Motion: a single quick opacity fade on page load. */
   --fade-duration: 250ms;
 }

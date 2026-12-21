@@ -256,8 +256,8 @@ a:hover {
   top: 0.45em;
   width: 0.85em;
   height: 0.6em;
-  background: var(--c-accent);
-  border: 2px solid var(--c-line);
+  background: var(--c-leaf);
+  border: 2px solid var(--c-ink);
   border-radius: 0 100% 0 100%;
 }
 

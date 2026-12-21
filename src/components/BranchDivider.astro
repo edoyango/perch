@@ -23,13 +23,12 @@ const { class: className, flip = false } = Astro.props;
 
 <style>
   .branch-divider {
-    color: var(--c-line);
+    color: var(--c-ink);
     max-width: 36rem;
     margin-inline: auto;
-    opacity: 0.85;
   }
   .branch-divider .leaf {
-    fill: var(--c-accent);
+    fill: var(--c-leaf);
   }
   .branch-divider.flip svg {
     transform: scaleX(-1);
