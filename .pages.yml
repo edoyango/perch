@@ -68,6 +68,7 @@ components:
         - { value: fees, label: Fees }
         - { value: faq, label: FAQs }
         - { value: contact, label: Contact }
+        - { value: support, label: Support services }
         - { value: privacy, label: Privacy policy }
         - { value: accessibility, label: Accessibility statement }
         - { value: complaints, label: Complaints & feedback }
@@ -255,31 +256,13 @@ content:
           - { name: text, label: Text, component: richText, required: true }
       - { name: inclusion, label: Inclusion statement, component: richText }
       - name: crisis
-        label: Crisis & support services
+        label: Crisis lines
         type: object
         fields:
           - { name: heading, label: Heading, type: string, required: true }
           - { name: intro, label: Introduction, component: richText }
           - { name: emergencyNote, label: Relay service note, component: richText, description: Shown under the "Call 000" button. }
-          - name: groups
-            label: Groups of services
-            type: object
-            list: true
-            fields:
-              - { name: heading, label: Group heading, type: string, required: true }
-              - { name: services, label: Services, component: crisisService }
-          - name: local
-            label: Local services
-            type: object
-            fields:
-              - { name: show, label: Show local services, type: boolean, default: true }
-              - { name: heading, label: Heading, type: string, required: true }
-              - { name: intro, label: Introduction, component: richText }
-              - { name: services, label: Services, component: crisisService }
-          - name: lastChecked
-            label: Details last checked
-            type: date
-            description: Update this whenever you check the numbers and hours against each service's website.
+          - { name: services, label: Crisis lines, component: crisisService, description: Shown at the bottom of every page. Keep this short; other services go in Pages → Support services. }
 
   - name: pages
     label: Pages
@@ -562,6 +545,37 @@ content:
               - { name: show, label: Show this section, type: boolean, default: false }
               - { name: heading, label: Heading, type: string, required: true }
               - { name: items, label: Items, component: titledText }
+
+      - name: support
+        label: Support services
+        type: file
+        path: src/content/pages/support.yml
+        fields:
+          - { name: seo, component: seo }
+          - { name: navLabel, label: Link text in the footer, type: string, required: true, description: This page is linked from the bottom of every page rather than the main menu. }
+          - { name: heading, label: Page heading, type: string, required: true }
+          - { name: intro, component: pageIntro }
+          - { name: image, component: photo }
+          - { name: imageAlt, component: altText }
+          - name: groups
+            label: Groups of services
+            type: object
+            list: true
+            fields:
+              - { name: heading, label: Group heading, type: string, required: true }
+              - { name: services, label: Services, component: crisisService }
+          - name: local
+            label: Local services
+            type: object
+            fields:
+              - { name: show, label: Show local services, type: boolean, default: true }
+              - { name: heading, label: Heading, type: string, required: true }
+              - { name: intro, label: Introduction, component: richText }
+              - { name: services, label: Services, component: crisisService }
+          - name: lastChecked
+            label: Details last checked
+            type: date
+            description: Update this whenever you check the numbers and hours against each service's website, including the crisis lines in the footer.
 
   - name: services
     label: Services

@@ -1,0 +1,65 @@
+---
+/** A list of helplines or support services with their numbers, hours and websites. */
+import type { CollectionEntry } from 'astro:content';
+import { smsHref, telHref } from '../lib/urls';
+
+interface Props {
+  services: CollectionEntry<'footer'>['data']['crisis']['services'];
+  class?: string;
+}
+const { services, class: className } = Astro.props;
+---
+
+<ul class:list={['service-list', className]}>
+  {
+    services.map((service) => (
+      <li>
+        <p class="service-name">
+          {service.url ? <a href={service.url}>{service.name}</a> : service.name}
+          {service.hours && <span class="hours">{service.hours}</span>}
+        </p>
+        {service.phone && (
+          <p class="phone">
+            <a href={telHref(service.phone)}>{service.phone}</a>
+          </p>
+        )}
+        {service.sms && (
+          <p class="sms">
+            Text <a href={smsHref(service.sms)}>{service.sms}</a>
+          </p>
+        )}
+        {service.description && <p class="desc">{service.description}</p>}
+      </li>
+    ))
+  }
+</ul>
+
+<style>
+  .service-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr));
+    gap: var(--space-l) var(--space-xl);
+  }
+  .service-list p {
+    margin: 0;
+  }
+  .service-name {
+    font-weight: 700;
+  }
+  .hours {
+    display: block;
+    font-weight: 400;
+    font-size: var(--step--1);
+  }
+  .phone a {
+    font-size: var(--step-1);
+    font-weight: 700;
+  }
+  .desc,
+  .sms {
+    font-size: var(--step--1);
+  }
+</style>

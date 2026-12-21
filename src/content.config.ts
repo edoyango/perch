@@ -37,6 +37,7 @@ export const pageKeys = [
   'fees',
   'faq',
   'contact',
+  'support',
   'privacy',
   'accessibility',
   'complaints',
@@ -106,14 +107,7 @@ const footer = defineCollection({
       heading: z.string(),
       intro: text(),
       emergencyNote: text(),
-      groups: list(z.object({ heading: z.string(), services: list(crisisService) })),
-      local: z.object({
-        show: flag(true),
-        heading: z.string(),
-        intro: text(),
-        services: list(crisisService),
-      }),
-      lastChecked: isoDate(),
+      services: list(crisisService),
     }),
   }),
 });
@@ -293,6 +287,23 @@ const contact = defineCollection({
     }),
 });
 
+/** Support services beyond the crisis lines, which stay in the footer of every page. */
+const support = defineCollection({
+  loader: singleFile('pages', 'support'),
+  schema: ({ image }) =>
+    z.object({
+      ...pageIntro(image),
+      groups: list(z.object({ heading: z.string(), services: list(crisisService) })),
+      local: z.object({
+        show: flag(true),
+        heading: z.string(),
+        intro: text(),
+        services: list(crisisService),
+      }),
+      lastChecked: isoDate(),
+    }),
+});
+
 /* ---------- lists ---------- */
 
 export const serviceCategories = ['therapy', 'assessment', 'supervision', 'group'] as const;
@@ -333,6 +344,7 @@ export const collections = {
   fees,
   faq,
   contact,
+  support,
   services,
   legal,
 };

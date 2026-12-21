@@ -20,6 +20,7 @@ export const pagePaths: Record<PageKey, string> = {
   fees: 'fees/',
   faq: 'faq/',
   contact: 'contact/',
+  support: 'support/',
   privacy: 'privacy/',
   accessibility: 'accessibility/',
   complaints: 'complaints/',

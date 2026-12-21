@@ -1,0 +1,52 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Markdown from '../components/Markdown.astro';
+import PageIntro from '../components/PageIntro.astro';
+import ServiceList from '../components/ServiceList.astro';
+import { getSingle } from '../lib/content';
+import { formatDate } from '../lib/dates';
+
+const page = await getSingle('support');
+const { local } = page;
+const groups: { heading: string; intro?: string; services: typeof local.services }[] = [
+  ...page.groups,
+  ...(local.show ? [local] : []),
+].filter((group) => group.services.length);
+const checked = formatDate(page.lastChecked);
+---
+
+<BaseLayout title={page.seo.title || page.heading} description={page.seo.description} current="support" shareImage={page.image}>
+  <PageIntro heading={page.heading} intro={page.intro} image={page.image} imageAlt={page.imageAlt} />
+  <div class="section section--tight section--surface">
+    <div class="container groups">
+      {
+        groups.map((group) => (
+          <section class="card">
+            <h2>{group.heading}</h2>
+            {group.intro && <Markdown content={group.intro} class="group-intro" />}
+            <ServiceList services={group.services} />
+          </section>
+        ))
+      }
+      {checked && <p class="checked">Service details last checked {checked}.</p>}
+    </div>
+  </div>
+</BaseLayout>
+
+<style>
+  .groups {
+    display: grid;
+    gap: var(--space-l);
+  }
+  .groups h2 {
+    font-size: var(--step-2);
+    margin-bottom: var(--space-m);
+  }
+  .groups :global(.group-intro) {
+    margin-bottom: var(--space-m);
+  }
+  .checked {
+    margin: 0;
+    font-size: var(--step--1);
+  }
+</style>

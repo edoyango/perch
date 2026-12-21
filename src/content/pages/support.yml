@@ -1,0 +1,116 @@
+seo:
+  title: Support services
+  description: Helplines and support services for children, young people, parents and carers, LGBTIQA+ people, and anyone affected by family violence or sexual assault.
+navLabel: More support services
+heading: Support services
+intro: >-
+  Helplines and services for young people, families and carers. If you or
+  someone else is in immediate danger, call **000**. For crisis support at any
+  time, call Lifeline or 13YARN using the numbers at the bottom of this page.
+image: ''
+imageAlt: ''
+groups:
+  - heading: Children, young people and parents
+    services:
+      - name: Kids Helpline
+        description: >-
+          Free, confidential counselling for young people aged 5 to 25, by
+          phone or webchat.
+        phone: 1800 55 1800
+        sms: ""
+        hours: 24/7
+        url: https://kidshelpline.com.au/
+      - name: eheadspace
+        description: >-
+          Phone and online support for young people aged 12 to 25, and for
+          family members supporting them. Not a crisis service.
+        phone: 1800 650 890
+        sms: ""
+        hours: 3pm–10pm, every day
+        url: https://headspace.org.au/online-and-phone-support/
+      - name: Maternal and Child Health Line
+        description: >-
+          Advice and support for Victorian families with children from birth
+          to school age.
+        phone: 13 22 29
+        sms: ""
+        hours: 24/7
+        url: https://www.health.vic.gov.au/maternal-child-health
+      - name: Carer Gateway
+        description: >-
+          An Australian Government program providing free services and support
+          for carers.
+        phone: 1800 422 737
+        hours: 8am - 5pm, Monday to Friday
+        url: https://www.carergateway.gov.au/
+      - name: The Orange Door
+        description: >-
+          A free service with several locations across Victoria for people who
+          are experiencing or using family violence or who need support with
+          the care and wellbeing of children and young people.
+        hours: 9am to 5pm, Monday to Friday
+        url: https://www.orangedoor.vic.gov.au/contact-us
+  - heading: LGBTIQA+ support
+    services:
+      - name: QLife
+        description: >-
+          Anonymous, free LGBTIQ+ peer support and referral for people across
+          Australia.
+        phone: 1800 184 527
+        sms: ""
+        hours: 3pm–9pm, every day
+        url: https://qlife.org.au/
+      - name: Rainbow Door
+        description: >-
+          Free helpline for LGBTIQA+ Victorians of all ages, their friends and
+          families, run by Switchboard Victoria.
+        phone: 1800 729 367
+        sms: 0480 017 246
+        hours: 10am–5pm, every day
+        url: https://www.rainbowdoor.org.au/
+  - heading: Family violence and sexual assault
+    services:
+      - name: Safe Steps
+        description: >-
+          Victoria's 24/7 family violence response centre, for anyone
+          experiencing family or domestic violence.
+        phone: 1800 015 188
+        sms: ""
+        hours: 24/7
+        url: https://www.safesteps.org.au/
+      - name: 1800RESPECT
+        description: >-
+          National counselling and support for people affected by domestic,
+          family or sexual violence.
+        phone: 1800 737 732
+        sms: 0458 737 732
+        hours: 24/7
+        url: https://www.1800respect.org.au/
+      - name: Sexual Assault Crisis Line (Victoria)
+        description: >-
+          Counselling for anyone in Victoria affected by sexual assault or
+          abuse, including family and friends.
+        phone: 1800 806 292
+        sms: ""
+        hours: 24/7
+        url: https://www.sacl.com.au/
+local:
+  show: true
+  heading: Local services
+  intro: >-
+    Placeholder — replace with services for the practice's local area once the
+    location is confirmed.
+  services:
+    - name: "[Local mental health and wellbeing service]"
+      description: "[Who it is for]"
+      phone: ""
+      sms: ""
+      hours: "[Hours]"
+      url: ""
+    - name: "[Nearest hospital emergency department]"
+      description: "[Hospital name and suburb]"
+      phone: ""
+      sms: ""
+      hours: 24/7
+      url: ""
+lastChecked: 2026-12-21
