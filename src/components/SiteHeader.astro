@@ -23,7 +23,7 @@ const ctaHref = current === 'contact' ? '#contact-details' : pageHref('contact')
 <header class="site-header">
   <div class="container header-inner">
     <a class="brand" href={pageHref('home')}>
-      <BirdMark size={72} />
+      <BirdMark size={42} weight={1.5} />
       <span>{site.siteName}</span>
     </a>
     <div class="header-actions">
@@ -116,7 +116,7 @@ const ctaHref = current === 'contact' ? '#contact-details' : pageHref('contact')
       gap: var(--space-2xs);
     }
     .brand :global(svg) {
-      width: 54px;
+      width: 36px;
       height: auto;
     }
   }

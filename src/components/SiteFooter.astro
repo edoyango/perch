@@ -1,6 +1,7 @@
 ---
 import { getSingle } from '../lib/content';
 import { href, pageHref } from '../lib/urls';
+import BirdMark from './BirdMark.astro';
 import Markdown from './Markdown.astro';
 import ServiceList from './ServiceList.astro';
 
@@ -34,20 +35,23 @@ const year = new Date().getFullYear();
     </section>
 
     <section class="acknowledgement" aria-labelledby="acknowledgement-heading">
-      <h2 id="acknowledgement-heading">{footer.acknowledgement.heading}</h2>
-      <div class="acknowledgement-text">
-        <Markdown content={footer.acknowledgement.text} />
-        {footer.inclusion && <Markdown content={footer.inclusion} />}
+      <BirdMark size={72} weight={1.2} outline />
+      <div>
+        <h2 id="acknowledgement-heading">{footer.acknowledgement.heading}</h2>
+        <div class="acknowledgement-text">
+          <Markdown content={footer.acknowledgement.text} />
+          {footer.inclusion && <Markdown content={footer.inclusion} />}
+        </div>
+        <ul class="flags">
+          {
+            flags.map((flag) => (
+              <li>
+                <img src={href(`flags/${flag.file}`)} alt={flag.alt} width={flag.width} height="28" />
+              </li>
+            ))
+          }
+        </ul>
       </div>
-      <ul class="flags">
-        {
-          flags.map((flag) => (
-            <li>
-              <img src={href(`flags/${flag.file}`)} alt={flag.alt} width={flag.width} height="28" />
-            </li>
-          ))
-        }
-      </ul>
     </section>
 
     <div class="footer-base">
@@ -81,10 +85,17 @@ const year = new Date().getFullYear();
     font-size: var(--step-2);
   }
   .acknowledgement {
+    display: grid;
+    gap: var(--space-s) var(--space-l);
     margin-top: var(--space-xl);
     padding-top: var(--space-l);
     border-top: 1px solid color-mix(in srgb, var(--c-footer-ink) 30%, transparent);
     font-size: var(--step--1);
+  }
+  @media (min-width: 48rem) {
+    .acknowledgement {
+      grid-template-columns: auto 1fr;
+    }
   }
   .site-footer .acknowledgement h2 {
     font-size: var(--step-0);

@@ -6,16 +6,20 @@
  */
 interface Props {
   size?: number;
+  /** Line thickness multiplier. Raise it at small sizes so the lines stay visible. */
+  weight?: number;
+  /** Lines only, with no colour fills (for dark backgrounds). */
+  outline?: boolean;
   title?: string;
   class?: string;
 }
-const { size = 56, title, class: className } = Astro.props;
+const { size = 56, weight = 1, outline = false, title, class: className } = Astro.props;
 const width = size;
 const height = Math.round((size * 920) / 940);
 ---
 
 <svg
-  class:list={['bird-mark', className]}
+  class:list={['bird-mark', { outline }, className]}
   viewBox="260 420 940 920"
   width={width}
   height={height}
@@ -26,23 +30,23 @@ const height = Math.round((size * 920) / 940);
   {title && <title>{title}</title>}
   <g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
     <!-- leaves -->
-    <g stroke-width="14">
+    <g stroke-width={14 * weight}>
       <path class="leaf" d="M1034 944 C1050 872 1108 812 1172 798 C1150 872 1100 930 1034 944 Z" />
       <path class="leaf" d="M510 1152 C450 1192 424 1252 438 1312 C494 1274 526 1214 510 1152 Z" />
     </g>
     <!-- branch and stem -->
-    <path d="M292 1270 C400 1158 540 1112 690 1098 C850 1080 970 1022 1140 1002" stroke-width="24" />
-    <path d="M964 1038 C984 1008 1008 974 1034 944" stroke-width="16" />
+    <path d="M292 1270 C400 1158 540 1112 690 1098 C850 1080 970 1022 1140 1002" stroke-width={24 * weight} />
+    <path d="M964 1038 C984 1008 1008 974 1034 944" stroke-width={16 * weight} />
     <!-- legs and toes -->
-    <g stroke-width="18">
+    <g stroke-width={18 * weight}>
       <path d="M692 1040 L688 1098 M688 1098 C652 1096 622 1112 634 1144 M688 1098 L682 1140" />
       <path d="M757 1036 L754 1090 M754 1090 C736 1094 724 1108 717 1130 M754 1090 L749 1142" />
     </g>
     <!-- body, with the open beak -->
-    <path class="body" d="M368 480 C402 456 436 446 472 446 C520 448 552 480 580 524 C616 584 644 614 692 648 C738 680 800 684 856 670 C896 656 920 602 946 552 C974 618 982 670 981 740 C980 826 962 880 925 925 C868 996 790 1040 700 1040 C612 1040 544 1028 492 984 C430 926 400 830 398 735 C398 680 386 622 360 586 C346 572 318 562 292 551 L356 548 C330 524 314 496 303 461 C324 468 346 476 368 480 Z" stroke-width="20" />
+    <path class="body" d="M368 480 C402 456 436 446 472 446 C520 448 552 480 580 524 C616 584 644 614 692 648 C738 680 800 684 856 670 C896 656 920 602 946 552 C974 618 982 670 981 740 C980 826 962 880 925 925 C868 996 790 1040 700 1040 C612 1040 544 1028 492 984 C430 926 400 830 398 735 C398 680 386 622 360 586 C346 572 318 562 292 551 L356 548 C330 524 314 496 303 461 C324 468 346 476 368 480 Z" stroke-width={20 * weight} />
     <!-- wing: a soft marker stroke behind a crisp outline -->
-    <path class="wing" d="M684 781 L790 808 L666 855" stroke-width="32" />
-    <path d="M690 773 C728 788 768 790 806 806 C768 824 728 838 692 860" stroke-width="18" />
+    <path class="wing" d="M684 781 L790 808 L666 855" stroke-width={32 * weight} />
+    <path d="M690 773 C728 788 768 790 806 806 C768 824 728 838 692 860" stroke-width={18 * weight} />
     <!-- eye -->
     <ellipse cx="435" cy="502" rx="15" ry="19" transform="rotate(14 435 502)" fill="currentColor" stroke="none" />
   </g>
@@ -57,5 +61,12 @@ const height = Math.round((size * 920) / 940);
   }
   .wing {
     stroke: #c3d6c3;
+  }
+  .outline .body,
+  .outline .leaf {
+    fill: none;
+  }
+  .outline .wing {
+    display: none;
   }
 </style>
