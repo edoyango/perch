@@ -1,24 +1,24 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import AvailabilityNote from '../components/AvailabilityNote.astro';
 import BirdMark from '../components/BirdMark.astro';
 import BranchDivider from '../components/BranchDivider.astro';
 import ContactPrompt from '../components/ContactPrompt.astro';
-import GettingStarted from '../components/GettingStarted.astro';
 import Markdown from '../components/Markdown.astro';
 import PhotoFrame from '../components/PhotoFrame.astro';
-import ValuesList from '../components/ValuesList.astro';
 import { getHiddenPages, getSingle } from '../lib/content';
-import { pageHref } from '../lib/urls';
+import { pageHref, telHref } from '../lib/urls';
 
 const home = await getSingle('home');
 const about = await getSingle('about');
-const { gettingStarted } = await getSingle('enquiries');
-const { hero, intro, services, practitioner, values } = home;
-// Cards and buttons pointing at a page that's switched off are left out.
+const { contact } = await getSingle('site');
+const { availability } = await getSingle('enquiries');
+const { hero, intro, practitioner, details } = home;
+// Links and buttons pointing at a page that's switched off are left out.
 const hidden = await getHiddenPages();
-const cards = services.cards.filter((card) => !hidden.has(card.page));
-const primaryCta = hidden.has(hero.primaryCta.page) ? undefined : hero.primaryCta;
-const secondaryCta = hero.secondaryCta && !hidden.has(hero.secondaryCta.page) ? hero.secondaryCta : undefined;
+const links = home.links.filter((link) => !hidden.has(link.page));
+const showLocation = details.location.show && Boolean(contact.address || details.location.note);
+const showCards = details.contact.show || showLocation;
 ---
 
 <BaseLayout title={home.seo.title} description={home.seo.description} current="home">
@@ -27,17 +27,14 @@ const secondaryCta = hero.secondaryCta && !hidden.has(hero.secondaryCta.page) ? 
       <div>
         {hero.eyebrow && <p class="eyebrow">{hero.eyebrow}</p>}
         <h1 id="hero-heading">{hero.heading}</h1>
-        <Markdown content={hero.intro} class="lead" />
-        <div class="actions">
-          {primaryCta && <a class="btn" href={pageHref(primaryCta.page)}>{primaryCta.label}</a>}
-          {
-            secondaryCta && (
-              <a class="link-strong" href={pageHref(secondaryCta.page)}>
-                {secondaryCta.label} <span aria-hidden="true">→</span>
-              </a>
-            )
-          }
-        </div>
+        {hero.intro && <Markdown content={hero.intro} class="lead" />}
+        {
+          !hidden.has(hero.button.page) && (
+            <a class="btn hero-btn" href={pageHref(hero.button.page)}>
+              {hero.button.label}
+            </a>
+          )
+        }
       </div>
       <PhotoFrame image={hero.image} alt={hero.imageAlt} ratio="5 / 4" loading="eager" sizes="(min-width: 56rem) 30rem, 90vw" />
     </div>
@@ -45,17 +42,17 @@ const secondaryCta = hero.secondaryCta && !hidden.has(hero.secondaryCta.page) ? 
 
   <BranchDivider />
 
-  <section class="section intro" aria-labelledby="intro-heading">
-    <div class="container intro-grid">
+  <section class="section" aria-labelledby="intro-heading">
+    <div class:list={['container', { 'intro-grid': intro.note }]}>
       <div>
         <h2 id="intro-heading">{intro.heading}</h2>
         <Markdown content={intro.text} />
       </div>
       {
         intro.note && (
-          <aside class="why-card" aria-labelledby="why-heading">
+          <aside class="why-card" aria-labelledby={intro.noteHeading ? 'why-heading' : undefined}>
             <BirdMark size={84} />
-            <h3 id="why-heading">{intro.noteHeading}</h3>
+            {intro.noteHeading && <h3 id="why-heading">{intro.noteHeading}</h3>}
             <Markdown content={intro.note} />
           </aside>
         )
@@ -63,55 +60,65 @@ const secondaryCta = hero.secondaryCta && !hidden.has(hero.secondaryCta.page) ? 
     </div>
   </section>
 
-  <section class="section section--surface" aria-labelledby="services-heading">
+  <section class="section" aria-labelledby="practitioner-heading">
     <div class="container">
-      <div class="section-heading">
-        <h2 id="services-heading">{services.heading}</h2>
-        <Markdown content={services.intro} />
+      <div class="practitioner-grid">
+        <PhotoFrame image={about.practitioner.photo} alt={about.practitioner.photoAlt} ratio="1 / 1" offset="left" tone="accent-2" sizes="(min-width: 56rem) 22rem, 80vw" />
+        <div>
+          <h2 id="practitioner-heading">{practitioner.heading}</h2>
+          <Markdown content={practitioner.text} class="practitioner-text" />
+          <a class="link-strong" href={pageHref('about')}>
+            {practitioner.linkLabel} <span aria-hidden="true">→</span>
+          </a>
+        </div>
       </div>
-      <ul class="grid-cards">
-        {
-          cards.map((card) => (
-            <li class="card service-card">
-              <h3>{card.title}</h3>
-              <Markdown content={card.text} />
-              <a class="link-strong" href={pageHref(card.page)}>
-                {card.linkLabel}
-              </a>
-            </li>
-          ))
-        }
-      </ul>
+      {
+        links.length > 0 && (
+          <nav class="quick-links" aria-label="Services and fees">
+            <ul>
+              {links.map((link) => (
+                <li>
+                  <a href={pageHref(link.page)}>
+                    <span class="quick-link-label">
+                      {link.label} <span aria-hidden="true">→</span>
+                    </span>
+                    {link.text && <span class="quick-link-text">{link.text}</span>}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        )
+      }
     </div>
   </section>
 
-  {gettingStarted.showOnHome && <GettingStarted withCallToAction tone="surface-2" />}
-
   {
-    practitioner.show && (
-      <section class="section" aria-labelledby="practitioner-heading">
-        <div class="container practitioner-grid">
-          <PhotoFrame image={about.practitioner.photo} alt={about.practitioner.photoAlt} ratio="1 / 1" offset="left" tone="accent-2" sizes="(min-width: 56rem) 22rem, 80vw" />
-          <div>
-            <h2 id="practitioner-heading">{practitioner.heading}</h2>
-            <Markdown content={practitioner.text} />
-            <a class="link-strong" href={pageHref('about')}>
-              {practitioner.linkLabel} <span aria-hidden="true">→</span>
-            </a>
-          </div>
-        </div>
-      </section>
-    )
-  }
-
-  {
-    values.show && about.values.items.length > 0 && (
-      <section class="section section--surface-2" aria-labelledby="values-heading">
+    (availability.show || showCards) && (
+      <section class="section section--surface" aria-labelledby="details-heading">
         <div class="container">
-          <h2 id="values-heading" class="section-heading">
-            {values.heading}
+          <h2 id="details-heading" class="section-heading">
+            {details.heading}
           </h2>
-          <ValuesList items={about.values.items} />
+          <div class="details-grid">
+            <AvailabilityNote />
+            {details.contact.show && (
+              <div class="card">
+                <h3>{details.contact.heading}</h3>
+                <p class="contact-lines">
+                  <a href={`mailto:${contact.email}`}>{contact.email}</a>
+                  <a href={telHref(contact.phone)}>{contact.phone}</a>
+                </p>
+              </div>
+            )}
+            {showLocation && (
+              <div class="card">
+                <h3>{details.location.heading}</h3>
+                {contact.address && <p>{contact.address}</p>}
+                <Markdown content={details.location.note} />
+              </div>
+            )}
+          </div>
         </div>
       </section>
     )
@@ -129,7 +136,10 @@ const secondaryCta = hero.secondaryCta && !hidden.has(hero.secondaryCta.page) ? 
     align-items: center;
   }
   .hero :global(.lead) {
-    margin-block: var(--space-m) var(--space-l);
+    margin-top: var(--space-m);
+  }
+  .hero-btn {
+    margin-top: var(--space-m);
   }
   @media (min-width: 56rem) {
     .hero-grid {
@@ -152,11 +162,51 @@ const secondaryCta = hero.secondaryCta && !hidden.has(hero.secondaryCta.page) ? 
   .why-card :global(svg) {
     margin-bottom: var(--space-s);
   }
-  .service-card {
-    display: flex;
-    flex-direction: column;
+  .practitioner-grid :global(.practitioner-text) {
+    margin-bottom: var(--space-m);
   }
-  .service-card .link-strong {
-    margin-top: auto;
+  .quick-links {
+    margin-top: var(--space-xl);
+  }
+  .quick-links ul {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+    gap: 0 var(--space-l);
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .quick-links a {
+    display: block;
+    height: 100%;
+    padding: var(--space-s) 0;
+    border-top: 3px solid var(--c-accent-2);
+    text-decoration: none;
+  }
+  .quick-links a:hover {
+    border-top-color: var(--c-link);
+  }
+  .quick-link-label {
+    display: block;
+    font-size: var(--step-1);
+    font-weight: 700;
+  }
+  .quick-links a:hover .quick-link-label {
+    text-decoration: underline;
+  }
+  .quick-link-text {
+    display: block;
+    color: var(--c-ink-muted);
+  }
+  .details-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+    gap: var(--space-m);
+  }
+  .contact-lines {
+    display: grid;
+    justify-items: start;
+    gap: var(--space-xs);
+    overflow-wrap: anywhere;
   }
 </style>

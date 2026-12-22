@@ -1,21 +1,16 @@
 ---
 /**
- * "Getting started" steps, from "New clients & enquiries" settings.
- * On the home page it also shows availability and the enquiry button.
+ * "Getting started" steps on the Contact page, from "New clients & enquiries" settings.
  */
 import { getSingle } from '../lib/content';
-import { pageHref } from '../lib/urls';
-import AvailabilityNote from './AvailabilityNote.astro';
 import Markdown from './Markdown.astro';
 
 interface Props {
-  /** Show availability and an enquiry button under the steps (home page). */
-  withCallToAction?: boolean;
   tone?: 'plain' | 'surface' | 'surface-2';
 }
-const { withCallToAction = false, tone = 'plain' } = Astro.props;
+const { tone = 'plain' } = Astro.props;
 
-const { gettingStarted, headerButton } = await getSingle('enquiries');
+const { gettingStarted } = await getSingle('enquiries');
 const { heading, intro, steps, note } = gettingStarted;
 ---
 
@@ -42,16 +37,6 @@ const { heading, intro, steps, note } = gettingStarted;
       }
     </ol>
     <Markdown content={note} class="steps-note" />
-    {
-      withCallToAction && (
-        <div class="steps-cta">
-          <AvailabilityNote />
-          <a class="btn" href={pageHref('contact')}>
-            {headerButton.label}
-          </a>
-        </div>
-      )
-    }
   </div>
 </section>
 
@@ -94,15 +79,5 @@ const { heading, intro, steps, note } = gettingStarted;
   }
   .getting-started :global(.steps-note) {
     margin-top: var(--space-l);
-  }
-  .steps-cta {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: var(--space-m) var(--space-l);
-    margin-top: var(--space-l);
-  }
-  .steps-cta :global(.availability) {
-    flex: 1 1 22rem;
   }
 </style>

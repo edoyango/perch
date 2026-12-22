@@ -60,7 +60,7 @@ fees:
       gap: ''
       note: ''
   rebatesAsAt: ''
-  footnote: Rebates are a guide only. What you can claim depends on your referral and eligibility — we're happy to talk it through before your first appointment.
+  footnote: Rebates are a guide only. What you can claim depends on your referral and eligibility — I'm happy to talk it through before your first appointment.
 referrals:
   heading: Referrals & rebates
   intro: 'If you would like to reduce your out-of-pocket costs, you may be able to use one of these:'
@@ -70,15 +70,15 @@ referrals:
     - title: Private health insurance
       text: Check with your fund whether psychology is included in your extras cover and how much you can claim.
     - title: National Disability Insurance Scheme (NDIS)
-      text: We can see NDIS participants whose plans are [self-managed or plan-managed]. Please get in touch to talk about your plan.
+      text: I can see NDIS participants whose plans are [self-managed or plan-managed]. Please get in touch to talk about your plan.
   closing: ''
 cancellation:
   show: true
   heading: Cancellations
   text: |-
-    We understand that plans change, especially with children. If you need to cancel or move an appointment, please let us know at least [48 hours] beforehand.
+    I understand that plans change, especially with children. If you need to cancel or move an appointment, please let me know at least [48 hours] beforehand.
 
     - **[48 hours] or more notice:** no charge.
     - **Less than [48 hours] notice, or a missed appointment:** a fee of $[amount] applies. Medicare rebates can't be claimed for missed appointments.
 
-    For example, for a 10am Thursday appointment, let us know by 10am Tuesday.
+    For example, for a 10am Thursday appointment, let me know by 10am Tuesday.

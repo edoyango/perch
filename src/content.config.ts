@@ -130,7 +130,6 @@ const enquiries = defineCollection({
       whileYouWait: z.object({ heading: z.string(), intro: text(), items: list(titledText) }),
     }),
     gettingStarted: z.object({
-      showOnHome: flag(true),
       showOnContact: flag(true),
       heading: z.string(),
       intro: text(),
@@ -160,17 +159,16 @@ const home = defineCollection({
         intro: text(),
         image: optionalImage(image),
         imageAlt: text(),
-        primaryCta: cta,
-        secondaryCta: cta.optional(),
+        button: cta,
       }),
       intro: z.object({ heading: z.string(), text: text(), noteHeading: text(), note: text() }),
-      services: z.object({
+      practitioner: z.object({ heading: z.string(), text: text(), linkLabel: z.string() }),
+      links: list(z.object({ label: z.string(), text: text(), page: pageKey })),
+      details: z.object({
         heading: z.string(),
-        intro: text(),
-        cards: list(z.object({ title: z.string(), text: text(), page: pageKey, linkLabel: z.string() })),
+        contact: z.object({ show: flag(true), heading: z.string() }),
+        location: z.object({ show: flag(true), heading: z.string(), note: text() }),
       }),
-      practitioner: z.object({ show: flag(true), heading: z.string(), text: text(), linkLabel: z.string() }),
-      values: z.object({ show: flag(true), heading: z.string() }),
     }),
 });
 

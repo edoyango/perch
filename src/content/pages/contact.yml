@@ -3,7 +3,7 @@ seo:
   description: How to get in touch with Perch Psychology for new enquiries, bookings and assessments.
 navLabel: Contact
 heading: Get in touch
-intro: Email is the best way to reach us for new enquiries, bookings and questions about assessments. We'll reply as soon as we can.
+intro: Email is the best way to reach me for new enquiries, bookings and questions about assessments. I'll reply as soon as I can.
 image: ../../assets/images/contact.jpg
 imageAlt: Sunlight through a window onto potted plants.
 email:
@@ -25,6 +25,6 @@ comingSoon:
   heading: Coming soon
   items:
     - title: In-person sessions
-      text: All of our online services will soon be available in person too. Watch this space!
+      text: All of my online services will soon be available in person too. Watch this space!
     - title: Support for younger children (under 13)
       text: Once the clinic is ready, assessment and therapy will be offered for all ages from preschool. In the meantime, if we've worked together before — or you think your child might enjoy video sessions — get in touch and we can chat about whether it's a good fit.

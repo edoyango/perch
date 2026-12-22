@@ -18,4 +18,4 @@ lists:
       - An extra one-hour session
       - Additional questionnaires for parents and educators
 ---
-Autism and ADHD often occur together, so some families choose to explore ADHD at the same time as an autism assessment. If that seems appropriate, we'll talk it through with you first.
+Autism and ADHD often occur together, so some families choose to explore ADHD at the same time as an autism assessment. If that seems appropriate, I'll talk it through with you first.

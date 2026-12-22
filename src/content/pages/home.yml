@@ -5,17 +5,12 @@ navLabel: Home
 hero:
   eyebrow: Psychology support for young people & families
   heading: A steady place to land.
-  intro: >-
-    Warm, practical psychology support for children, teenagers, young adults and
-    the people who care for them — therapy, assessments and parenting support.
+  intro: ""
   image: ../../assets/images/home-hero.jpg
   imageAlt: A parent and young child reading a picture book together.
-  primaryCta:
-    label: Make an enquiry
-    page: contact
-  secondaryCta:
-    label: Explore our services
-    page: therapy
+  button:
+    label: Meet Winn
+    page: about
 intro:
   heading: Part of your child's village
   text: >-
@@ -26,33 +21,34 @@ intro:
   noteHeading: Why “Perch”?
   note: >-
     A perch is a safe spot to rest, look around and gather yourself before your
-    next move. That's what we hope sessions feel like.
-services:
-  heading: How we can help
-  intro: >-
-    Support for young people from age 4, and for the parents, carers and
-    professionals around them.
-  cards:
-    - title: Therapy
-      text: >-
-        Individual sessions for children, teenagers and young adults, plus
-        support for parents.
-      page: therapy
-      linkLabel: About therapy
-    - title: Assessments
-      text: >-
-        Autism, ADHD, cognitive and educational assessments with a detailed
-        written report. Please note we do not provide legal reports or evidence
-        for civil or criminal proceedings.
-      page: assessments
-      linkLabel: About assessments
+    next move. That's what I hope sessions feel like.
 practitioner:
-  show: true
   heading: Hello, I'm Winn
   text: >-
-    I'm an educational and developmental psychologist. I also enjoy walks,
-    reading and hanging out with my chickens!
+    I'm a psychologist and educational and developmental psychology registrar. I
+    work with children, teenagers and young adults, and the parents and carers
+    around them. I've supported young people and families across school,
+    paediatric outpatient and learning assessment settings.
+
+
+    Outside of work, I enjoy walks, reading and hanging out with my chickens!
   linkLabel: More about me
-values:
-  show: true
-  heading: What matters here
+links:
+  - label: Therapy
+    text: For young people and parents
+    page: therapy
+  - label: Assessments
+    text: Autism, ADHD, cognitive and educational
+    page: assessments
+  - label: Fees
+    text: Costs, referrals and rebates
+    page: fees
+details:
+  heading: Availability and contact
+  contact:
+    show: true
+    heading: Contact
+  location:
+    show: true
+    heading: Location
+    note: "[Sessions are in person, or online by secure video.]"

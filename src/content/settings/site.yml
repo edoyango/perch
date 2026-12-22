@@ -1,8 +1,9 @@
 siteName: Perch Psychology
-tagline: Psychology support for young people and families
+tagline: Winn Ma, psychologist for young people and families
 description: >-
-  Perch Psychology offers therapy, assessments and parenting support for
-  children, teenagers, young adults and their families in Melbourne and online.
+  Winn Ma is the psychologist at Perch Psychology, offering therapy, assessments
+  and parenting support for children, teenagers, young adults and their families
+  in Melbourne and online.
 contact:
   email: hello@example.com
   phone: 0491 570 156
@@ -13,9 +14,9 @@ socials:
 contactPrompt:
   heading: Ready to talk?
   text: >-
-    Send us an email to tell us a little about what's going on. We'll get back
-    to you to talk through whether Perch is the right fit and what the next
-    steps look like.
+    Send me an email to tell me a little about what's going on. I'll get back
+    to you to talk through whether I'm the right fit and what the next steps
+    look like.
   buttonLabel: Make an enquiry
 analytics:
   goatcounterCode: ""

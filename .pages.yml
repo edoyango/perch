@@ -174,10 +174,10 @@ content:
             label: Button text
             type: string
             required: true
-            description: Keep it to two or three words. Also used for the button under "Getting started" on the home page; use the same words for the home page's main button and the "Ready to talk?" band.
+            description: Keep it to two or three words. Use the same words for the "Ready to talk?" band.
       - name: availability
         label: Availability for new clients
-        description: Shown on the Contact page, and on the home page under "Getting started".
+        description: Shown on the Contact page, and on the home page.
         type: object
         fields:
           - { name: show, label: Show availability, type: boolean, default: true }
@@ -224,14 +224,13 @@ content:
         label: '"Getting started" steps'
         type: object
         fields:
-          - { name: showOnHome, label: Show on the home page, type: boolean, default: true }
           - { name: showOnContact, label: Show on the Contact page, type: boolean, default: true }
           - { name: heading, label: Heading, type: string, required: true }
           - { name: intro, label: Introduction, component: richText }
           - { name: steps, label: Steps, component: titledText, description: Numbered automatically in this order. }
           - { name: note, label: Text under the steps, component: richText }
       - name: emailTemplate
-        label: '"Write to us" email'
+        label: '"Write to me" email'
         description: The button on the Contact page that opens a new email with these words filled in.
         type: object
         fields:
@@ -284,8 +283,7 @@ content:
               - { name: intro, label: Introduction, component: richText }
               - { name: image, component: photo }
               - { name: imageAlt, component: altText }
-              - { name: primaryCta, label: Main button, component: button }
-              - { name: secondaryCta, label: Second link, component: button }
+              - { name: button, label: Button, component: button }
           - name: intro
             label: Introduction section
             type: object
@@ -294,37 +292,42 @@ content:
               - { name: text, label: Text, component: richText }
               - { name: noteHeading, label: Side note heading, type: string }
               - { name: note, label: Side note, component: richText, description: Leave empty to hide the side note. }
-          - name: services
-            label: Services section
-            type: object
-            fields:
-              - { name: heading, label: Heading, type: string, required: true }
-              - { name: intro, label: Introduction, component: richText }
-              - name: cards
-                label: Cards
-                type: object
-                list: true
-                fields:
-                  - { name: title, label: Title, type: string, required: true }
-                  - { name: text, label: Text, component: richText }
-                  - { name: page, component: pageLink }
-                  - { name: linkLabel, label: Link text, type: string, required: true }
           - name: practitioner
-            label: Practitioner section
-            description: Uses the photo from the About page.
+            label: Your introduction
+            description: Uses the photo from the About page. Keep it short; the full biography is on the About page.
             type: object
             fields:
-              - { name: show, label: Show this section, type: boolean, default: true }
               - { name: heading, label: Heading, type: string, required: true }
               - { name: text, label: Text, component: richText }
-              - { name: linkLabel, label: Link text, type: string, required: true }
-          - name: values
-            label: Values section
-            description: The values themselves are edited on the About page.
+              - { name: linkLabel, label: Link text, type: string, required: true, description: Links to the About page. }
+          - name: links
+            label: Links under your introduction
+            description: Links to pages that are switched off are hidden.
+            type: object
+            list: true
+            fields:
+              - { name: label, label: Link text, type: string, required: true }
+              - { name: text, label: Short description, type: string, description: A few words at most. }
+              - { name: page, component: pageLink }
+          - name: details
+            label: Availability, contact and location
+            description: Availability is edited in New clients & enquiries. The email, phone and address are edited in Site settings.
             type: object
             fields:
-              - { name: show, label: Show this section, type: boolean, default: true }
               - { name: heading, label: Heading, type: string, required: true }
+              - name: contact
+                label: Contact card
+                type: object
+                fields:
+                  - { name: show, label: Show this card, type: boolean, default: true }
+                  - { name: heading, label: Heading, type: string, required: true }
+              - name: location
+                label: Location card
+                type: object
+                fields:
+                  - { name: show, label: Show this card, type: boolean, default: true }
+                  - { name: heading, label: Heading, type: string, required: true }
+                  - { name: note, label: Note, component: richText, description: 'Shown under the address, e.g. whether you offer online sessions.' }
 
       - name: about
         label: About
@@ -341,8 +344,8 @@ content:
             label: Practitioner
             type: object
             fields:
-              - { name: name, label: Name, type: string, required: true }
-              - { name: role, label: Title / role, type: string }
+              - { name: name, label: Name, type: string, required: true, description: Also shown with the title under the practice name at the top of every page. }
+              - { name: role, label: Title / role, type: string, description: Keep it short so it fits at the top of every page. }
               - { name: photo, label: Photo, type: image, description: Also shown on the home page. }
               - { name: photoAlt, component: altText }
               - { name: credentials, label: Qualifications & registration, type: string, list: true }
@@ -357,7 +360,6 @@ content:
               - { name: closing, label: Closing sentence, component: richText }
           - name: values
             label: Values
-            description: Also shown on the home page.
             type: object
             fields:
               - { name: heading, label: Heading, type: string, required: true }
@@ -406,7 +408,7 @@ content:
             label: Show this page on the website
             type: boolean
             default: true
-            description: Turn off to hide this page, its menu link and the home page card that links to it. Everything here is kept, so you can turn it back on at any time.
+            description: Turn off to hide this page, its menu link and any home page links to it. Everything here is kept, so you can turn it back on at any time.
           - { name: seo, component: seo }
           - { name: navLabel, component: navLabel }
           - { name: heading, component: pageHeading }

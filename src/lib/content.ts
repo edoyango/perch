@@ -22,7 +22,7 @@ const switchablePages = ['supervision', 'faq'] as const;
 
 /**
  * Pages switched off in the CMS. They are left out of the build, the menu, the
- * sitemap and the home page's cards and buttons.
+ * sitemap and the home page's links and button.
  */
 export async function getHiddenPages(): Promise<Set<PageKey>> {
   const hidden = new Set<PageKey>();

@@ -22,7 +22,7 @@ What's where in the CMS sidebar:
 | Section | What it controls |
 | --- | --- |
 | **Site settings** | Practice name, tagline, email, phone, address, social links, the "Ready to talk?" band, analytics, search-engine switch |
-| **New clients & enquiries** | The header button, whether you're taking new clients (with "While you wait" options for a waitlist), the "Getting started" steps on Home and Contact, and the pre-filled "Write to us" email |
+| **New clients & enquiries** | The header button, whether you're taking new clients (with "While you wait" options for a waitlist), the "Getting started" steps on Contact, and the pre-filled "Write to me" email |
 | **Footer** | Acknowledgement of Country, inclusion statement, the crisis lines shown on every page |
 | **Pages → Home / About / …** | The text and photos on each page, and show/hide switches for optional sections |
 | **Services** | Every therapy service, assessment, supervision offering and group program. Each has a **Shown on** page, an **Order**, and a **Show on the website** switch |
@@ -31,7 +31,7 @@ What's where in the CMS sidebar:
 Tips:
 
 - **Hidden sections:** some sections are built but switched off: online sessions (Therapy), the Circle of Security group (Services), and "Hello!" and "Coming soon" (Contact). Turn them on with their show/hide switch.
-- **Supervision & groups page:** currently switched off. Turn on **Show this page on the website** (Pages → Supervision & groups) to bring back the page, its menu link and its home page card, and turn on the **Clinical supervision** fee (Pages → Fees). Nothing was deleted.
+- **Supervision & groups page:** currently switched off. Turn on **Show this page on the website** (Pages → Supervision & groups) to bring back the page and its menu link, and turn on the **Clinical supervision** fee (Pages → Fees). Nothing was deleted.
 - **Fees:** each fee has a **Show on the website** switch, so you can hide one without deleting it.
 - **FAQs page:** turn **Show this page on the website** (Pages → FAQs) off or on to hide or bring back the page and its menu link. Questions are grouped into topics; each topic gets a link at the top of the page.
 - **Photos:** upload through any image field. Large photos are resized and compressed automatically. Always fill in the photo description (alt text).
@@ -41,7 +41,8 @@ Tips:
 - **Policy pages** can be edited but not renamed or deleted in the CMS, because the footer links to them by name.
 - **Availability:** when it changes, pick the new **Current status** and update **Last updated** in New clients & enquiries. Each status has its own message, so you only write them once.
 - **Fees and rebates:** the rebate and "cost after rebate" columns only appear once at least one fee has a rebate. Update **Rebates correct as at** whenever you check the amounts.
-- **Button wording:** the header button, the home page's main button and the "Ready to talk?" band all say "Make an enquiry". If you change one, change the others to match.
+- **Button wording:** the header button and the "Ready to talk?" band both say "Make an enquiry". If you change one, change the other to match.
+- **Name and title:** the line under the practice name at the top of every page comes from **Name** and **Title / role** in Pages → About. Winn's name also appears in the wording of the home page, About page, FAQs and the Site settings tagline and description.
 
 ### Giving a client edit access
 
